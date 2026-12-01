@@ -9,9 +9,10 @@
  * seconds while visible. Request/response format and data flow: README.md § "Live vragen met
  * Claper".
  *
- * After a `claperSlide` (data-claper-live) a small copy - QR code + open poll - stays in the
- * corner on the next section (including its vertical slides), so the talk can go on while
- * people answer. Click the corner widget to enlarge it.
+ * After a `claperSlide` or `claperPoll` (data-claper-live) the QR code and URL stay in the corner
+ * on the following vertical slides or the next section, so the talk can go on while people
+ * answer. Click the widget to enlarge it and show the question/results, or close it to dismiss
+ * it for that poll. A small QR button lets you reopen a dismissed widget.
  *
  * Besides polls (data-claper-kind="poll", the default) a slide can show
  *   data-claper-kind="quiz"  one question of a Claper quiz: data-claper-quiz (quiz id) and
@@ -36,6 +37,7 @@
  */
 
 const REFRESH_MS = 3000;
+const CONTROL_TIMEOUT_MS = 10000;
 const numberFormat = new Intl.NumberFormat('nl-BE');
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({
@@ -158,8 +160,13 @@ function readToken() {
   try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; }
 }
 
+const isExporting = () => {
+  const params = new URLSearchParams(window.location.search);
+  return params.has('export') || params.has('print-pdf');
+};
+
 // Not in the speaker view's preview frames (they show the *next* slide) or in a PDF export.
-const isPresenterWindow = () => window.self === window.top && !/print-pdf/.test(window.location.search);
+const isPresenterWindow = () => window.self === window.top && !isExporting();
 const isPresenterUrl = () => new URLSearchParams(window.location.search).has('presenter')
   || window.location.search.indexOf('presenter') > -1;
 
@@ -223,15 +230,14 @@ function createControl(defaults) {
 
   notify('Claper: presentermodus actief');
 
-  let lastActivated = null;
-
   const post = async (path, body) => {
     const r = await fetch(`${defaults.claperControl}/${path}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(CONTROL_TIMEOUT_MS)
     });
-    const json = await r.json().catch(() => ({}));
+    const json = await r.json();
     if (!r.ok) throw new Error(json.error || `HTTP ${r.status}`);
     return json;
   };
@@ -257,24 +263,49 @@ function createControl(defaults) {
   startReactions(defaults, token, notify);
 
   const NAMES = { poll: 'vraag', quiz: 'quiz', form: 'formulier' };
+  let lastActivated = null;
+  let desired = null;
+  let running = false;
 
-  return async (slide) => {
-    const target = slide && pollFor(slide);
-    if (!target) return;
-    const [kind, id] = target.includes(':') ? target.split(':') : ['poll', target];
-    const event = slide.dataset.claperEvent || defaults.claperEvent;
-    const key = `${event}:${kind}:${id}`;
-    if (key === lastActivated) return;
-    lastActivated = key;
+  const activateLatest = async () => {
+    running = true;
     try {
       await started;
-      await post('activate', { event, [kind]: Number(id) });
-      notify(`Claper: ${NAMES[kind] || kind} ${id} geopend`);
-    } catch (e) {
-      lastActivated = null;
-      notify(`Claper: ${NAMES[kind] || kind} ${id} openen mislukt (${e.message})`, true);
-      console.warn('Claper control:', e);
+      // Serialize mutations: cancelling fetch would not cancel an activation on the server.
+      while (desired && desired.key !== lastActivated) {
+        const request = desired;
+        try {
+          await post('activate', { event: request.event, [request.kind]: Number(request.id) });
+          lastActivated = request.key;
+          if (desired?.key === request.key) {
+            notify(`Claper: ${NAMES[request.kind] || request.kind} ${request.label} geopend`);
+          }
+        } catch (e) {
+          if (desired?.key === request.key) {
+            desired = null;
+            notify(`Claper: ${NAMES[request.kind] || request.kind} ${request.id} openen mislukt (${e.message})`, true);
+          }
+          console.warn('Claper control:', e);
+        }
+      }
+    } finally {
+      running = false;
     }
+  };
+
+  return (slide) => {
+    const target = slide && pollFor(slide);
+    if (!target) {
+      desired = null;
+      return;
+    }
+    const [kind, id] = target.includes(':') ? target.split(':') : ['poll', target];
+    const event = slide.dataset.claperEvent || defaults.claperEvent;
+    const label = kind === 'poll' && slide.dataset.claperNumber ? slide.dataset.claperNumber : id;
+    const key = `${event}:${kind}:${id}`;
+    if (key === desired?.key) return;
+    desired = { key, kind, id, event, label };
+    if (!running) void activateLatest();
   };
 }
 
@@ -360,41 +391,71 @@ export function initClaper(Reveal) {
   const corner = document.createElement('div');
   corner.className = 'claper-corner';
   corner.hidden = true;
-  corner.innerHTML = `<div class="claper-results"></div><div class="claper-join"><div class="claper-qr"></div><p class="claper-join-url"></p></div>`;
-  corner.addEventListener('click', () => corner.classList.toggle('is-expanded'));
+  corner.innerHTML = `<button type="button" class="claper-corner-close" aria-label="QR-code sluiten">&times;</button><div class="claper-results"></div><div class="claper-join"><div class="claper-qr"></div><p class="claper-join-url"></p></div>`;
+  const dismissed = new Set();
+  corner.addEventListener('click', (event) => {
+    if (event.target.closest('.claper-corner-close')) {
+      dismissed.add(cornerSource);
+      update();
+      return;
+    }
+    corner.classList.toggle('is-expanded');
+    update();
+  });
   revealRoot.appendChild(corner);
+
+  const reopen = document.createElement('button');
+  reopen.type = 'button';
+  reopen.className = 'claper-corner-reopen';
+  reopen.textContent = 'QR';
+  reopen.setAttribute('aria-label', 'QR-code opnieuw tonen');
+  reopen.hidden = true;
+  reopen.addEventListener('click', () => {
+    dismissed.delete(cornerSource);
+    update();
+  });
+  revealRoot.appendChild(reopen);
 
   let visible = [];
   let cornerSource = null;
   const activate = createControl(slides[0].dataset);
 
-  // The live slide that applies to `slide`: one in the section right before it.
+  // Prefer an earlier live slide in this stack over one in the previous section.
   const liveSlides = slides.filter((s) => s.hasAttribute('data-claper-live'));
   const findLive = (slide) => {
-    const h = Reveal.getIndices(slide).h;
-    return liveSlides.find((s) => Reveal.getIndices(s).h === h - 1) || null;
+    const { h, v = 0 } = Reveal.getIndices(slide);
+    return [...liveSlides].reverse().find((s) => {
+      const { h: sourceH, v: sourceV = 0 } = Reveal.getIndices(s);
+      return (sourceH === h && sourceV < v) || sourceH === h - 1;
+    }) || null;
   };
 
   const update = () => {
     const current = Reveal.getCurrentSlide();
     visible = [];
 
-    if (current && current.hasAttribute('data-claper-event')) {
+    if (current && current.hasAttribute('data-claper-event') && current.querySelector('.claper-results')) {
       visible.push({ source: current, results: current.querySelector('.claper-results'), compact: false });
     }
 
-    const live = current && !current.hasAttribute('data-claper-event')
+    const live = !isExporting() && current && !current.hasAttribute('data-claper-event')
       ? findLive(current)
       : null;
     if (live && live !== cornerSource) {
       cornerSource = live;
+      corner.classList.remove('is-expanded');
+      corner.querySelector('.claper-results').innerHTML = live.dataset.claperKind === 'form'
+        ? `<p class="claper-poll-name">${escapeHtml(live.querySelector('h2').textContent)}</p>`
+        : '';
       corner.querySelector('.claper-qr').innerHTML = live.querySelector('.claper-qr').innerHTML;
       corner.querySelector('.claper-join-url').innerHTML = live.querySelector('.claper-join-url').innerHTML;
-      corner.querySelector('.claper-results').innerHTML = '';
     }
-    corner.hidden = !live || Reveal.isOverview();
+    corner.hidden = !live || dismissed.has(live) || Reveal.isOverview();
+    reopen.hidden = !live || !dismissed.has(live) || Reveal.isOverview();
     if (corner.hidden) corner.classList.remove('is-expanded');
-    else visible.push({ source: cornerSource, results: corner.querySelector('.claper-results'), compact: true });
+    else if (corner.classList.contains('is-expanded') && cornerSource.dataset.claperKind !== 'form') {
+      visible.push({ source: cornerSource, results: corner.querySelector('.claper-results'), compact: true });
+    }
 
     visible.forEach(refresh);
     if (activate && current && !Reveal.isOverview()) activate(current);

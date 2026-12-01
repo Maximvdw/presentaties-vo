@@ -162,7 +162,7 @@ export default async function (eleventyConfig) {
   };
 
   // Live slide: big QR code next to the open poll. On the next section js/claper.js keeps the QR
-  // code and the open poll small in the corner. Optional `activate`: poll id to open in Claper
+  // code and URL in the corner. Optional `activate`: poll id to open in Claper
   // when this slide is shown (presenter token only).
   eleventyConfig.addShortcode("claperSlide", (code, title = "Doe mee!", activate = null) =>
     `<section class="claper-slide" data-claper-live ${claperAttrs(code, "active")}${activate ? ` data-claper-activate="${activate}"` : ""}>
@@ -173,10 +173,10 @@ export default async function (eleventyConfig) {
     </div>
 </section>`);
 
-  // Results of one specific poll, with a small QR code so people can still vote.
-  eleventyConfig.addShortcode("claperPoll", (code, poll, title = "") =>
-    `<section class="claper-slide claper-slide--poll" ${claperAttrs(code, poll)}>
-    <h2 class="claper-poll-title">${title}</h2>
+  // Results of one specific poll; keep the QR code and URL on the next section too.
+  eleventyConfig.addShortcode("claperPoll", (code, poll, title, number) =>
+    `<section class="claper-slide claper-slide--poll" data-claper-live ${claperAttrs(code, poll)}${number != null ? ` data-claper-number="${number}"` : ""}>
+    <h2 class="claper-poll-title">${title ?? ""}</h2>
     <div class="claper-live">
         <div class="claper-results" aria-live="polite"></div>
         ${claperJoin(code, "small")}
