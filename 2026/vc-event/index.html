@@ -24,12 +24,12 @@
     
     <link rel="stylesheet" href="/presentaties-vo/reveal.js/plugin/highlight/monokai.css">
     
-    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-theme.css?1796132634">
-    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-icons.css?1796132634">
+    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-theme.css?1796137558">
+    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-icons.css?1796137558">
     
     
     
-    <link rel="stylesheet" href="/presentaties-vo/css/claper.css?1796132634">
+    <link rel="stylesheet" href="/presentaties-vo/css/claper.css?1796137558">
     
 
     <div class="reveal ">
@@ -143,7 +143,8 @@
 <li><strong>Probleemstelling</strong>: introductie tot interoperabiliteit</li>
 <li><strong>Linked Data</strong>: betekenis, URI's en relaties begrijpen</li>
 <li><strong>Standaarden</strong>: bestaande modellen leren kennen</li>
-<li><strong>Vervolgstappen</strong>: uitdagingen afwegen</li>
+<li><strong>Voorbeeld</strong>: modellen combineren</li>
+<li><strong>Uitdagingen en vervolgstappen</strong></li>
 </ol>
 
     <aside class="notes">
@@ -158,16 +159,15 @@
 <section>
     <section>
         <h2 id="waarom-deze-workshop%3F" tabindex="-1">Waarom deze workshop?</h2>
-<p class="medium">Vlaanderen is een van de overheden die het meest inzet op interoperabiliteit. Maar ...</p>
+<p class="medium">In Vlaanderen lopen initiatieven rond interoperabiliteit en open data. Maar ...</p>
 <p><img src="./images/onion.png" alt=""></p>
 
         <aside class="notes">
             Hallo, ik ben Maxim Van de Wynckel en ik werk bij het Departement Omgeving. Ik zit in een ontwikkelteam en heb expertise in Linked Data en applicaties die vlot gegevens kunnen uitwisselen.
             Het komende uur wil ik een overzicht op hoofdlijnen geven van interoperabele overheidsapplicaties en Linked Data, met aandacht voor zowel de voordelen als de nadelen en hindernissen waarmee je te maken kunt krijgen.
 
-            Waarom geef ik deze workshop? Ik denk dat we terecht trots mogen zijn op Vlaanderen als een van de overheden die het meest inzet op interoperabiliteit en open data.
-            Maar als je daaronder kijkt, zie je dat we vooral de buitenste schil en de publicatie ervan via gestandaardiseerde modellen aanpakken. Voor veel doeleinden is
-            dat perfect in orde, maar overheidsapplicaties staan in de meeste gevallen niet op zichzelf. Hoe dieper we in die kern gaan en hoe ouder de applicaties worden en veranderen door regelgeving, hoe verder ze van die buitenste schil af staan.
+            Waarom geef ik deze workshop? Er lopen in Vlaanderen initiatieven rond interoperabiliteit en open data. Ik wil kijken naar de uitdagingen die daaronder liggen:
+            overheidsapplicaties staan vaak niet op zichzelf, en interne datamodellen veranderen mee met de regelgeving. Een gedeeld publicatiemodel lost die integratievraagstukken niet automatisch op.
         </aside>
     </section>
     <section>
@@ -293,11 +293,11 @@
         <h2 id="probleemstelling" tabindex="-1">Probleemstelling</h2>
 <h3 id="verschillen-bij-overheidsapplicaties" tabindex="-1">Verschillen bij overheidsapplicaties</h3>
 <p class="medium">Over verschillende beleidsdomeinen, toepassingen en regelgevingen heen worden gelijknamige termen gebruikt met een verschillende betekenis.</p>
-<p><em>v.b. stamdossier, aangifte, dossier, basisdossier, ...</em></p>
+<p><em>bv. stamdossier, aangifte, dossier, basisdossier, ...</em></p>
 
         <aside class="notes">
             Overheidsapplicaties zijn gelijkaardig. We spreken over data die soms 10 jaar of langer moet meegaan. En historisch of tussen applicaties door heb je gelijkaardige termen zoals 'dossier', 'basisdossier',
-            'stamdossier' en 'aangifte' - maar liggen die vaak niet per applicatie gelijk.
+            'stamdossier' en 'aangifte' - maar hebben die per applicatie vaak een andere betekenis.
         </aside>
     </section>
     <section>
@@ -307,8 +307,8 @@
         <img src="./images/ai-gebruik.svg" alt="Zonder expliciete afspraken moet een AI-agent betekenis interpreteren. Gedeelde datamodellen en standaarden geven expliciete betekenis en beperken de ruimte voor aannames." style="width: 1100px; height: auto;">
         <aside class="notes">
             Hier ga ik niet diep op in, maar net zoals wij blokkades ervaren in de communicatie met andere partners, heeft AI daar ook last van.
-            Als we ervoor kunnen zorgen dat we op een uniforme en gelijke manier kunnen communiceren en data modellering uitoefenen dan zorgen we er ook
-            voor dat AI-agenten deze standaardisaties begrijpen en kunnen volgen zonder zelf keuzes te maken.
+            Gedeelde datamodellen en expliciete afspraken kunnen ambiguïteit verminderen en AI-systemen meer gestructureerde context bieden.
+            Dat garandeert niet dat elk systeem die context correct interpreteert; toets de uitkomsten dus nog steeds.
         </aside>
     </section>
 </section>
@@ -317,16 +317,13 @@
     <section>
     <h2 id="interoperabiliteit" tabindex="-1">Interoperabiliteit</h2>
 <blockquote>
-<p>Interoperabiliteit is het vermogen van verschillende computersystemen of programma's om naadloos informatie uit te wisselen op een manier die <strong>toegankelijk</strong>, <strong>leesbaar</strong> en <strong>begrijpelijk</strong> is voor andere systemen.</p>
+<p>In de context van data: het vermogen van verschillende systemen om informatie uit te wisselen die <strong>toegankelijk</strong>, <strong>leesbaar</strong> en <strong>begrijpelijk</strong> is voor de ontvanger.</p>
 </blockquote>
-<p class="medium">Of samengevat: een uniforme en gestandaardiseerde manier van <strong>informatie</strong>uitwisseling</p>
+<p class="medium">Daarvoor zijn afspraken nodig over toegang, formaat en betekenis.</p>
 
         <aside class="notes">
-            De titel van deze workshop bevat het woord interoperabiliteit. Het woord bestaat al heel lang, zelfs al in de jaren 60 toen het gebruikt werd om aan te geven
-            dat in een militaire context bepaalde onderdelen makkelijk moesten kunnen samenwerken en hergebruikt worden.
-
-            In de context van gegevensuitwisseling is interoperabiliteit letterlijk gedefinieerd als het vermogen van verschillende systemen om informatie uit te wisselen die toegankelijk, leesbaar en begrijpelijk is voor anderen.
-            Wat eigenlijk neerkomt dat we op een uniforme en gestandaardiseerde manier 'informatie' kunnen uitwisselen.
+            Interoperabiliteit wordt in verschillende kaders op verschillende manieren omschreven. Voor deze workshop gebruik ik een praktische werkdefinitie die focust op informatie-uitwisseling:
+            de ontvangende partij moet toegang krijgen tot de gegevens, ze kunnen lezen en hun betekenis kunnen begrijpen.
         </aside>
     </section>
     <section>
@@ -379,7 +376,8 @@
             Maar net zoals bij de beschrijving van een smartphone krijg je altijd vervolgvragen. En krijg je die niet, dan werk je verder op basis van kennis die misschien niet overeenkomt met
             wat je bedoelt. Bij een handleiding is het net zo: als er ergens een term of beschrijving staat waarvan je al gehoord hebt, ga je niet verder lezen om te ontdekken wat die term betekent.
 
-            Omdat niemand staat te springen om duizenden pagina's handleidingen te schrijven of te lezen voor elke usecase van een afnemer, willen we dat de data zichzelf beschrijft. Zo hoef je geen handleiding door te zoeken om te weten wat alles betekent.
+            Machineleesbare beschrijvingen en gedeelde vocabularia kunnen helpen om termen en relaties terug te vinden. Ze maken gegevens niet vanzelf volledig zelfverklarend:
+            toepassingsprofielen, bedrijfscontext en documentatie blijven nodig.
         </aside>
     </section>
     <section>
@@ -419,18 +417,18 @@
 <section>
     <section>
         <h2 id="linked-data" tabindex="-1">Linked Data</h2>
-<h3 id="wat-is-linked-(open)-data-(lod)%3F" tabindex="-1">Wat is Linked (Open) Data (LOD)?</h3>
+<h3 id="wat-is-linked-open-data-(lod)%3F" tabindex="-1">Wat is Linked Open Data (LOD)?</h3>
 <p><img src="./images/grafik.png" alt=""></p>
 
         <aside class="notes">
-            De tekening die je hier ziet staan beschrijft eigenlijk. De eerste ster geeft aan dat je je data open moet kunnen stellen waar nodig en toegelaten aan externen.
-            De tweede ster gaat over de mogelijkheid voor machines, applicaties en waarschijnlijk nu ook AI-agenten om deze data uit te lezen.
-            De derde ster gaat dat je formaten en bestandstypen gebruiken die geen specifieke software vereisen.
-            Bij de vierde ster begint het interessant te worden voor ons. We gebruiken gestandaardiseerde formaten om deze data te beschrijven op een manier die makkelijk toelaat om naar andere concepten te linken.
+            De tekening toont het 5-sterrenmodel voor open data. Eén ster betekent dat data op het web beschikbaar is onder een open licentie.
+            Twee sterren voegen gestructureerde, machineleesbare data toe; drie sterren gebruiken daarvoor een open, niet-proprietair formaat.
+            Met vier sterren gebruik je URI's om zaken te identificeren, zodat anderen ernaar kunnen verwijzen.
+            Vijf sterren betekent dat je je data linkt aan andere data om context te bieden.
 
-            De laatste belangrijke ster gaat over het gebruik van open standaarden om gegevens te beschrijven. Met andere woorden: in plaats van zelf een handleiding te schrijven voor zaken die overal ter wereld
-            of bij de Vlaamse overheid worden gebruikt, verwijs je naar standaarden die op hun beurt andere standaarden gebruiken om iets te beschrijven.
-            Je verwijst ook naar data en geeft als het ware de locatie of weblink waar die gegevens te vinden zijn.
+            Linked Data en Open Data hangen samen, maar zijn niet hetzelfde: Linked Data draait om identificeerbare zaken en links; Open Data om de voorwaarden waaronder gegevens hergebruikt mogen worden.
+            Een open standaard gebruiken is op zichzelf dus niet de vijfde ster. Publiceer gegevens alleen open wanneer dat rechtmatig en verantwoord is.
+            Bron: https://5stardata.info/en/
         </aside>
     </section>
     <section>
@@ -443,10 +441,14 @@
         <section>
     <h2 id="linked-data" tabindex="-1">Linked Data</h2>
 <h3 id="rdf-(resource-description-framework)" tabindex="-1">RDF (Resource Description Framework)</h3>
-<p><strong>URI</strong> identificeert gelijke concepten</p>
+<p><strong>IRI</strong> (een URI met ondersteuning voor internationale tekens) identificeert een resource; dezelfde IRI kan die resource in meerdere triples aanduiden.</p>
 <p><object data="./images/lod6.svg" type="image/svg+xml" style="width: 100%; border: none;"></object></p>
-<p><em>Anders dan JSON, Spreadsheet, database waar elke kolom een stukje tekst is</em></p>
+<p><em>RDF maakt resources en relaties expliciet; andere formaten kunnen ook gestructureerde data bevatten.</em></p>
 
+    <aside class="notes">
+        In RDF 1.1 worden IRIs gebruikt; een literal kan niet als subject optreden.
+        Bron: https://www.w3.org/TR/rdf11-concepts/
+    </aside>
     </section>
     <section>
     <h2 id="linked-data" tabindex="-1">Linked Data</h2>
@@ -465,9 +467,13 @@
     <section>
     <h2 id="linked-data" tabindex="-1">Linked Data</h2>
 <h3 id="rdf-(resource-description-framework)" tabindex="-1">RDF (Resource Description Framework)</h3>
-<p>Niet atomaire <strong>objecten</strong> kunnen op zichzelf ook <strong>subject</strong> zijn</p>
+<p>Een IRI of blank node kan <strong>subject</strong> en <strong>object</strong> zijn; een literal kan alleen <strong>object</strong> zijn</p>
 <p><object data="./images/lod3.svg" type="image/svg+xml" style="width: 60%; border: none;"></object></p>
 
+    <aside class="notes">
+        Een RDF-triple heeft een IRI of blank node als subject; een literal is alleen toegestaan als object.
+        Bron: https://www.w3.org/TR/rdf11-concepts/
+    </aside>
     </section>
     <section>
     <h2 id="linked-data" tabindex="-1">Linked Data</h2>
@@ -651,7 +657,7 @@
 
 <section>
     <section>
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="silo's-doorbreken" tabindex="-1">Silo's doorbreken</h3>
 <ul class="medium">
 <li>Een verkeerstelling, een schooldoorlichting, een premieaanvraag, een EPC, een erkenning, een vergunning, een subsidie, ...</li>
@@ -665,7 +671,7 @@
         </aside>
     </section>
     <section id="vocabularium">
-        <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+        <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="vocabularium%2C-ontologie%2C-knowledge-graph" tabindex="-1">Vocabularium, ontologie, knowledge graph</h3>
 <p><strong>Vocabularium</strong></p>
 <blockquote class="medium">
@@ -690,7 +696,7 @@
         </aside>
     </section>
     <section class="ontologie-model">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-klassen-als-blauwdruk" tabindex="-1">Ontologie klassen als blauwdruk</h3>
 <div class="mermaid">
 classDiagram
@@ -716,7 +722,7 @@ classDiagram
         </aside>
     </section>
     <section class="ontologie-model">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-klassen-als-blauwdruk-..." tabindex="-1">Ontologie klassen als blauwdruk ...</h3>
 <p><strong>Requirement wijzigt waarbij een installatie meerdere apparaten kan hebben</strong></p>
 <p><img src="./images/ssnsosa_subsystem.png" alt=""></p>
@@ -725,7 +731,7 @@ classDiagram
         </aside>
     </section>
     <section class="ontologie-model">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-klassen-als-blauwdruk-..." tabindex="-1">Ontologie klassen als blauwdruk ...</h3>
 <p><strong>Requirement wijzigt waarbij een installatie meerdere apparaten kan hebben</strong></p>
 <div class="mermaid">
@@ -753,7 +759,7 @@ classDiagram
         </aside>
     </section>
     <section class="ontologie-model">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-klassen-als-blauwdruk-..." tabindex="-1">Ontologie klassen als blauwdruk ...</h3>
 <p><strong>Requirement wijzigt waarbij een apparaat en installatie hetzelfde zijn</strong></p>
 <div class="mermaid">
@@ -775,7 +781,7 @@ classDiagram
         </aside>
     </section>
     <section id="ontologie-relaties" class="ontologie-model">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-relaties-als-hulp" tabindex="-1">Ontologie relaties als hulp</h3>
 <p class="medium"><strong>We kennen de relaties, maar niet de typering.</strong></p>
 <div class="mermaid">
@@ -796,7 +802,7 @@ flowchart LR
         </aside>
     </section>
     <section id="ontologie-relaties-documentatie">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-relaties-als-hulp-..." tabindex="-1">Ontologie relaties als hulp ...</h3>
 <p><img src="./images/documentatie-prov-used.png" alt="Uittreksel uit de PROV-O-documentatie van prov:used met definitie, beschrijving, domain prov:Activity en range prov:Entity" class="slide-screenshot" style="width: 1050px; height: auto;"></p>
 <p class="medium"><strong>Domain</strong>: type van het subject · <strong>Range</strong>: type van het object</p>
@@ -809,7 +815,7 @@ flowchart LR
         </aside>
     </section>
     <section id="ontologie-relaties-documentatie-associatie">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-relaties-als-hulp-..." tabindex="-1">Ontologie relaties als hulp ...</h3>
 <p><img src="./images/documentatie-prov-was-associated-with.png" alt="Uittreksel uit de PROV-O-documentatie van prov:wasAssociatedWith met definitie, beschrijving, domain prov:Activity en range prov:Agent" class="slide-screenshot" style="width: 1050px; height: auto;"></p>
 <p class="medium"><strong>Domain</strong>: type van het subject · <strong>Range</strong>: type van het object</p>
@@ -823,7 +829,7 @@ flowchart LR
         </aside>
     </section>
     <section id="ontologie-relaties-afgeleid" class="ontologie-model">
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="ontologie-relaties-als-hulp-..." tabindex="-1">Ontologie relaties als hulp ...</h3>
 <div class="mermaid">
 flowchart LR
@@ -844,7 +850,7 @@ flowchart LR
         </aside>
     </section>
     <section>
-    <h2 id="standardisaties-en-modellen" tabindex="-1">Standardisaties en modellen</h2>
+    <h2 id="standaardisaties-en-modellen" tabindex="-1">Standaardisaties en modellen</h2>
 <h3 id="piramide" tabindex="-1">Piramide</h3>
 
         <img src="./images/standaarden-piramide.svg" alt="Piramide met van onder naar boven: internationale standaarden, Vlaamse overheid (OSLO), entiteit, beleidsdomein en toepassing" style="height: 400px">
@@ -1385,9 +1391,9 @@ Gericht op industrie en de Vlaamse Overheid<br>
     </script>
     
     <script type="module">
-      import { default as Mermaid } from '/presentaties-vo/js/mermaid/mermaid.esm.min.mjs?1796132634';
-      import { initPresentation, initMermaid } from '/presentaties-vo/js/presentation.js?1796132634';
-      import { initClaper } from '/presentaties-vo/js/claper.js?1796132634';
+      import { default as Mermaid } from '/presentaties-vo/js/mermaid/mermaid.esm.min.mjs?1796137558';
+      import { initPresentation, initMermaid } from '/presentaties-vo/js/presentation.js?1796137558';
+      import { initClaper } from '/presentaties-vo/js/claper.js?1796137558';
       
       // Make mermaid available globally
       window.mermaidInstance = Mermaid;
