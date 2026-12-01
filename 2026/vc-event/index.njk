@@ -41,11 +41,46 @@ organization: Departement Omgeving
     .reveal .ontologie-model .mermaid .edgeLabel .label span {
         background: #fff8df !important;
     }
-    .reveal .slides section[data-claper-poll="2"] h2.claper-poll-title {
+    .reveal .slides section[data-claper-poll="12"] h2.claper-poll-title {
         font-size: 1.35em;
         padding-left: 12px;
         padding-right: 12px;
         white-space: nowrap;
+    }
+    .reveal #takeaways .takeaway-card h3 {
+        position: static;
+        margin: 0.3em 0;
+        padding: 0;
+        font-size: 1.05em;
+        text-align: center;
+    }
+    .reveal #takeaways .takeaway-card h3::before {
+        content: none;
+    }
+    .reveal #takeaways .takeaway-card p {
+        margin: 0;
+        font-size: 0.85em;
+        line-height: 1.25;
+    }
+    .reveal #takeaways .takeaway-illustration {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .reveal #takeaways .takeaway-illustration img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+    }
+    .reveal #takeaways .takeaway-summary {
+        margin: 0;
+        font-size: 1em;
+        line-height: 1.25;
+    }
+    .reveal #takeaways .claper-join-url {
+        font-size: 0.65em;
     }
 </style>
 
@@ -55,7 +90,6 @@ organization: Departement Omgeving
         1. **Probleemstelling**: introductie tot interoperabiliteit
         2. **Linked Data**: betekenis, URI's en relaties begrijpen
         3. **Standaarden**: bestaande modellen leren kennen
-        4. **Voorbeelden**
         5. **Vervolgstappen**: uitdagingen afwegen
         {.medium}
     {% endmarkdown %}
@@ -317,10 +351,10 @@ organization: Departement Omgeving
     </section>
 </section>
 
-{% claperPoll "q6tdq", 9 %}
+{% claperPoll "ytngm", 11, "", 1 %}
 
 <!-- Poll over linked data om te polsen naar hun kennis -->
-{% claperPoll "q6tdq", 2 %}
+{% claperPoll "ytngm", 12, "", 2 %}
 
 <section>
     <section>
@@ -428,7 +462,7 @@ organization: Departement Omgeving
     </section>
 </section>
 
-{% claperPoll "q6tdq", 3 %}
+{% claperPoll "ytngm", 13, "", 3 %}
 
 <style>
     .sosa-grid {
@@ -637,7 +671,7 @@ organization: Departement Omgeving
     <section class="ontologie-model">
     {% markdown %}
         ## Standardisaties en modellen
-        ### Ontologie als blauwdruk ...
+        ### Ontologie klassen als blauwdruk ...
 
         **Requirement wijzigt waarbij een installatie meerdere apparaten kan hebben**
 
@@ -888,14 +922,54 @@ organization: Departement Omgeving
             Het vocabularium gebruikt daarvoor oa:hasBody en oa:hasTarget.
         </aside>
     </section>
+    <section id="documentatie-qudt">
+        {% markdown %}
+        ## Standaardmodellen
+        ### QUDT
+        ![Officieel QUDT Quantity Triad Pattern met Quantity, Quantity Kind, Unit en Quantity Kind Dimension Vector](./images/model-qudt.svg){.model-diagram}
+        {% endmarkdown %}
+        <aside class="notes">
+            Officieel Quantity Triad Pattern van QUDT.org: https://qudt.org/
+            Origineel diagram: https://raw.githubusercontent.com/wiki/qudt/qudt-public-repo/Quantity_Triad_Pattern.svg
+            QUDT.org, licentie CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+            Onderscheid een concrete grootheid, de grootheidsoort (bijvoorbeeld lengte) en de eenheid (bijvoorbeeld meter).
+            Een dimensievector beschrijft de opbouw in basisdimensies, bijvoorbeeld lengte of lengte gedeeld door tijd.
+            Dit diagram toont de conceptuele samenhang, niet alle klassen en eigenschappen van QUDT.
+        </aside>
+    </section>
+    <section id="qudt-kennis">
+        {% markdown %}
+        ## Standaardmodellen
+        ### QUDT ...
+
+        | Bestaande kennis | Voorbeelden |
+        | --- | --- |
+        | **Eenheden (units)** | Meter, kilometer, seconde, kelvin |
+        | **Grootheidsoorten (quantity kinds)** | Lengte, massa, snelheid, temperatuur |
+        | **Dimensies en conversies** | Lengte/tijd; omrekenfactoren en offsets |
+        | **Aanvullende kennis** | SI-stelsel, prefix kilo, natuurconstanten |
+
+        [**Kilometer** (`unit:KiloM`)](https://qudt.org/vocab/unit/KiloM): symbool **km**
+        {.medium}
+        {% endmarkdown %}
+        <aside class="notes">
+            De meerwaarde zit niet alleen in de klassen Unit en QuantityKind. QUDT publiceert ook de concrete eenheden, grootheidsoorten en hun onderlinge relaties.
+            Daardoor hoef je niet zelf een lijst met eenheidscodes, definities, symbolen en omrekenfactoren te onderhouden.
+            Toon eventueel https://qudt.org/vocab/unit/KiloM : symbol km, hasQuantityKind quantitykind:Length, scalingOf unit:M en conversionMultiplier 1000.
+            Grootheidsoorten hebben zelf ook een URI en beschrijving, bijvoorbeeld https://qudt.org/vocab/quantitykind/Length .
+            De dimensievector voor lengte verschilt van die voor snelheid. Gelijke dimensies betekenen echter niet automatisch dezelfde grootheidsoort.
+            QUDT levert conversiegegevens; een toepassing moet de conversie nog uitvoeren en daarbij ook eventuele offsets correct behandelen.
+            Bronnen: https://qudt.org/ en https://www.qudt.org/pages/QUDToverviewPage.html
+        </aside>
+    </section>
 </section>
 
     <section id="begrippenquiz"{% if modelMatchingQuiz.id %} data-claper-activate="quiz:{{ modelMatchingQuiz.id }}"{% endif %}>
         <section id="begrippenquiz-casus">
             {% markdown %}
-            ## Workshop · kies het modelbegrip
-            ### Van waterstaal tot rapport
-            Een labo meet nitraat met een **fotometer**, plant **kwaliteitscontrole** en bewaart een **PDF-rapport** met een eigen versie-URI.
+            ## Voorbeeld
+            ### Verkeersmeting langs een gewestweg
+            Een verkeersteller registreert passerende auto's. De meting staat in een **draaiboek** en de resultaten komen in een **verkeersrapport**.
             {.medium}
 
             Kies voor elke situatie de **best passende klasse voor de beschreven rol**.
@@ -923,7 +997,7 @@ organization: Departement Omgeving
         </section>
         <section id="begrippenquiz-definities">
             {% markdown %}
-            ## Workshop · de klassen
+            ## Voorbeeld
             ### Wat betekenen de opties?
 
             **sosa:Sample**: representatieve afspiegeling van een onderzoeksobject, waarop waarnemingen gebeuren.
@@ -967,23 +1041,23 @@ organization: Departement Omgeving
         {% endfor %}
         <section id="begrippenquiz-nabespreking">
             {% markdown %}
-            ## Workshop · nabespreking
+            ## Voorbeeld
             ### De rol bepaalt het begrip
 
             | Onderdeel uit de casus | Klasse | Waarom? |
             | --- | --- | --- |
-            | Fotometer als meetapparaat | `sosa:Sensor` | Voert de meetprocedure uit |
-            | Geplande kwaliteitscontrole | `p-plan:Step` | Beschrijft een voorziene taak |
-            | Bewaarde rapportversie | `prov:Entity` | Een digitaal object met vaste aspecten |
+            | Verkeersteller | `sosa:Sensor` | Voert de meting uit |
+            | Geplande verkeersmeting | `p-plan:Step` | Beschrijft een voorziene taak |
+            | Bewaard verkeersrapport | `prov:Entity` | Een digitaal object met vaste aspecten |
 
             {.sosa-patroon}
 
-            **Wat verandert er als de kwaliteitscontrole echt uitgevoerd wordt?**
+            **Wat verandert er als de verkeersmeting echt uitgevoerd wordt?**
             {.medium}
             {% endmarkdown %}
             <aside class="notes">
-                Antwoord 1: sosa:Sensor. Het waterstaal is de Sample en de nitraatconcentratie is de ObservableProperty. De fotometer vervult hier de rol van meetapparaat.
-                Antwoord 2: p-plan:Step. Het volledige analyseplan is een Plan. De concrete uitvoering van de controle is een p-plan:Activity, die je met correspondsToStep aan de geplande Step koppelt.
+                Antwoord 1: sosa:Sensor. De verkeersteller registreert de passage van voertuigen en vervult hier de rol van meetapparaat.
+                Antwoord 2: p-plan:Step. Het draaiboek is een Plan. De concrete uitvoering van de verkeersmeting is een p-plan:Activity, die je met correspondsToStep aan de geplande Step koppelt.
                 Antwoord 3: prov:Entity. Het maken of corrigeren van het rapport is een Activity. Het verantwoordelijke labo of de medewerker kan een Agent zijn.
                 Een planstap en een uitvoering krijgen een afzonderlijke identiteit. Je vervangt de Step dus niet door een Activity zodra de taak uitgevoerd wordt.
                 Dezelfde concrete uitvoering kan ook een prov:Activity zijn: p-plan:Activity is daarvan een subklasse. Dit is geen keuze tussen elkaar uitsluitende modellen.
@@ -1012,7 +1086,7 @@ organization: Departement Omgeving
             Maar daartussen zitten ontwikkelaars die iets werkbaars willen hebben.
         </aside>
     </section>
-    <section data-claper-activate="form:2">
+    <section data-claper-activate="form:3" data-claper-event="ytngm" data-claper-kind="form" data-claper-live>
         <h2>Welke uitdagingen ervaar jij bij gegevensuitwisseling?</h2>
         <div class="row" style="align-items: center;">
             <div class="col-half">
@@ -1026,8 +1100,8 @@ organization: Departement Omgeving
             </div>
             <div class="col-half">
                 <div class="claper-join claper-join--large">
-                    <div class="claper-qr">{% qrcode "https://claper.maximvdw.be/e/q6tdq" %}</div>
-                    <p class="claper-join-url">claper.maximvdw.be/e/<strong>q6tdq</strong></p>
+                    <div class="claper-qr">{% qrcode "https://claper.maximvdw.be/e/ytngm" %}</div>
+                    <p class="claper-join-url">claper.maximvdw.be/e/<strong>ytngm</strong></p>
                 </div>
             </div>
         </div>
@@ -1165,19 +1239,7 @@ organization: Departement Omgeving
     </section>
 </section>
 
-{% claperPoll "q6tdq", 8 %}
-
-<section>
-    {% markdown %}
-        ## Om te onthouden
-        1. Veel datamodellen zijn **varianten van hetzelfde patroon**
-        2. Hergebruik **bestaande standaarden** in plaats van een eigen model
-        3. Wanneer je geen bestaand patroon vindt **breid je bestaande onderliggende standaarden uit**
-        4. Maak **afspraken** over hoe je de standaard toepast en gebruikt binnen je toepassing
-        5. Standaarden gebruiken betekent denken **over de toekomst**
-        {.medium}
-    {% endmarkdown %}
-</section>
+{% claperPoll "ytngm", 15, "", 4 %}
 
 <section>
     <section>
@@ -1203,20 +1265,38 @@ organization: Departement Omgeving
     </section>
 </section>
 
-<section data-claper-activate="form:1" data-claper-reactions="clap">
-    <h2>Vragen en feedback</h2>
-    <div class="row" style="align-items: center;">
-        <div class="col-half">
-        {% markdown %}
-            - Stel je **vragen** via Claper, ook na de sessie
-            - Laat weten wat je **meeneemt** en wat je nog **mist**
-            {.medium}
-        {% endmarkdown %}
+<section id="takeaways" data-claper-activate="form:4">
+    {% markdown %}
+        ## Interoperabele Overheidsapplicaties
+    {% endmarkdown %}
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: start; margin-top: 0.5rem;">
+        <div class="takeaway-card" style="text-align: center;">
+            <div class="takeaway-illustration">
+                <img src="./images/applicatie-modellen.svg" alt="Drie overheidsapplicaties met eigen datamodellen en maatwerk-koppelingen">
+            </div>
+            <h3>Gedeelde modellen</h3>
+            <p>Verminder transformaties door datamodellen en betekenis af te stemmen.</p>
         </div>
-        <div class="col-half">
-            <div class="claper-join claper-join--large">
-                <div class="claper-qr">{% qrcode "https://claper.maximvdw.be/e/q6tdq" %}</div>
-                <p class="claper-join-url">claper.maximvdw.be/e/<strong>q6tdq</strong></p>
+        <div class="takeaway-card" style="text-align: center;">
+            <div class="takeaway-illustration">
+                <img src="./images/subject-predicate-object.svg" alt="Een Linked Data-relatie verbindt subject, predicaat en object">
+            </div>
+            <h3>Expliciete relaties</h3>
+            <p>Beschrijf data zodat systemen dezelfde betekenis begrijpen.</p>
+        </div>
+        <div class="takeaway-card" style="text-align: center;">
+            <div class="takeaway-illustration">
+                <img src="./images/standaarden-piramide.svg" alt="Piramide van internationale standaarden tot toepassingen">
+            </div>
+            <h3>Herbruik standaarden</h3>
+            <p>Breid ze gericht uit en spreek samen af hoe je ze toepast.</p>
+        </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; margin-top: 0.5rem;">
+        <p class="takeaway-summary"><strong>Hergebruik modellen · breid gericht uit · spreek samen af</strong></p>
+        <div style="text-align: center;">
+            <div class="claper-join claper-join--small">
+                <div class="claper-qr">{% qrcode "https://claper.maximvdw.be/e/ytngm" %}</div>
             </div>
         </div>
     </div>

@@ -81,8 +81,15 @@ function findNearestNjk(presentation) {
 
 function computeSourceHash(njkPath) {
   try {
-    const content = fs.readFileSync(njkPath);
-    const hash = crypto.createHash('sha256').update(content);
+    const hash = crypto.createHash('sha256');
+    const files = [
+      njkPath,
+      path.join(__dirname, '..', 'js', 'claper.js'),
+      path.join(__dirname, '..', 'css', 'claper.css'),
+    ];
+    for (const file of files) {
+      hash.update(fs.readFileSync(file));
+    }
     return hash.digest('hex');
   } catch (e) {
     return null;
@@ -184,6 +191,36 @@ async function runDecktape(url, outputPath) {
   }
 }
 
+// Decktape embedt slide-afbeeldingen ongecomprimeerd; Ghostscript herberekent ze (ebook = 150 dpi)
+async function compressPdf(outputPath) {
+  const { spawn } = await import('child_process');
+  const tmpPath = `${outputPath}.compressed.pdf`;
+  const args = [
+    '-q', '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.7', '-dPDFSETTINGS=/ebook',
+    '-dNOPAUSE', '-dBATCH', '-dDetectDuplicateImages=true', '-dCompressFonts=true',
+    `-sOutputFile=${tmpPath}`, outputPath,
+  ];
+  try {
+    await new Promise((resolve, reject) => {
+      const proc = spawn('gs', args, { stdio: ['ignore', 'ignore', 'pipe'] });
+      proc.stderr.on('data', d => console.error(d.toString()));
+      proc.on('close', code => code === 0 ? resolve() : reject(new Error(`Ghostscript exited with code ${code}`)));
+      proc.on('error', reject);
+    });
+    const before = fs.statSync(outputPath).size;
+    const after = fs.statSync(tmpPath).size;
+    if (after < before) {
+      fs.renameSync(tmpPath, outputPath);
+      console.log(`   Gecomprimeerd: ${(before / 1048576).toFixed(1)} MB → ${(after / 1048576).toFixed(1)} MB`);
+    } else {
+      fs.rmSync(tmpPath, { force: true });
+    }
+  } catch (err) {
+    fs.rmSync(tmpPath, { force: true });
+    console.log(`⚠️ Compressie overgeslagen: ${err.message}`);
+  }
+}
+
 async function exportPresentation(presentation, baseUrl) {
   const url = `${baseUrl}/${presentation}/?export=1`;
   const filename = `${presentation.replace(/\//g, '-')}.pdf`;
@@ -210,6 +247,7 @@ async function exportPresentation(presentation, baseUrl) {
   console.log(`   Output: ${outputPath}`);
 
   await runDecktape(url, outputPath);
+  await compressPdf(outputPath);
 
   if (sourceHash) {
     try { fs.writeFileSync(cachePath, JSON.stringify({ hash: sourceHash, exported: new Date().toISOString() }, null, 2)); } catch (e) {}

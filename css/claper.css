@@ -125,34 +125,55 @@
 }
 
 /* Corner widget: outside .slides, so it is sized in viewport pixels */
-.claper-corner {
+.claper-corner,
+.reveal .claper-corner-reopen {
   position: absolute;
   right: 16px;
   bottom: 76px;
   z-index: 30;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  width: 400px;
-  padding: 10px 12px;
   background: #fff;
   border: 1px solid var(--vl-grijs-licht, #CBD2DA);
   border-top: 4px solid var(--vl-geel, #FFED00);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  font-size: 16px;
   cursor: pointer;
 }
 
-.claper-corner[hidden] {
+.claper-corner {
+  display: flex;
+  width: fit-content;
+  padding: 16px 32px 10px 12px;
+  font-size: 16px;
+}
+
+.reveal .claper-corner-reopen {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--vl-zwart, #3c3d3c);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.claper-corner[hidden],
+.reveal .claper-corner-reopen[hidden] {
   display: none;
 }
 
 .claper-corner.is-expanded {
-  width: 640px;
+  box-sizing: border-box;
+  width: min(680px, calc(100vw - 32px));
+  align-items: flex-end;
+  gap: 12px;
   font-size: 24px;
 }
 
 .claper-corner .claper-results {
+  display: none;
+}
+
+.claper-corner.is-expanded .claper-results {
+  display: block;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -202,6 +223,27 @@
   color: var(--vl-grijs, #687483);
 }
 
+.reveal .claper-corner-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vl-zwart, #3c3d3c);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.reveal .claper-corner-close:hover,
+.reveal .claper-corner-close:focus-visible {
+  background: var(--vl-grijs-licht, #CBD2DA);
+}
+
 .claper-corner .claper-qr {
   width: 90px;
   height: 90px;
@@ -212,7 +254,7 @@
   height: 150px;
 }
 
-.claper-corner .claper-join-url {
+.reveal .claper-corner .claper-join-url {
   margin: 4px 0 0;
   font-size: 10px;
   white-space: nowrap;
@@ -304,7 +346,9 @@
 }
 
 .reveal.print-pdf .claper-corner,
-html.print-pdf .claper-corner {
+.reveal.print-pdf .claper-corner-reopen,
+html.print-pdf .claper-corner,
+html.print-pdf .claper-corner-reopen {
   display: none;
 }
 
@@ -404,5 +448,7 @@ html.print-pdf .claper-corner {
 }
 
 @media print {
+  .claper-corner,
+  .reveal .claper-corner-reopen,
   .claper-reactions { display: none; }
 }

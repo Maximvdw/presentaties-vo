@@ -10,6 +10,21 @@ Reveal.js presentaties met Nunjucks templates en Eleventy static site generator 
 npm install
 ```
 
+### Geheimen beschermen
+
+Installeer [Gitleaks](https://github.com/gitleaks/gitleaks#installing) en activeer
+eenmalig de pre-commit hook in deze clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+De hook controleert staged wijzigingen en blokkeert commits bij een mogelijke
+secret of als Gitleaks ontbreekt. Dit commando vervangt een eventueel eerder
+ingestelde `core.hooksPath`. GitHub Actions controleert ook pushes en pull requests,
+maar pas nadat de commits zijn geüpload. Is een secret toch geüpload, trek die
+dan onmiddellijk in en vervang hem.
+
 ## Gebruik
 
 ### Ontwikkelen
