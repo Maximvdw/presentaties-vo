@@ -90,7 +90,8 @@ organization: Departement Omgeving
         1. **Probleemstelling**: introductie tot interoperabiliteit
         2. **Linked Data**: betekenis, URI's en relaties begrijpen
         3. **Standaarden**: bestaande modellen leren kennen
-        5. **Vervolgstappen**: uitdagingen afwegen
+        4. **Voorbeeld**: modellen combineren
+        5. **Uitdagingen en vervolgstappen**
         {.medium}
     {% endmarkdown %}
     <aside class="notes">
@@ -106,7 +107,7 @@ organization: Departement Omgeving
     <section>
         {% markdown %}
             ## Waarom deze workshop?
-            Vlaanderen is een van de overheden die het meest inzet op interoperabiliteit. Maar ...
+            In Vlaanderen lopen initiatieven rond interoperabiliteit en open data. Maar ...
             {.medium}
 
             ![](./images/onion.png)
@@ -115,9 +116,8 @@ organization: Departement Omgeving
             Hallo, ik ben Maxim Van de Wynckel en ik werk bij het Departement Omgeving. Ik zit in een ontwikkelteam en heb expertise in Linked Data en applicaties die vlot gegevens kunnen uitwisselen.
             Het komende uur wil ik een overzicht op hoofdlijnen geven van interoperabele overheidsapplicaties en Linked Data, met aandacht voor zowel de voordelen als de nadelen en hindernissen waarmee je te maken kunt krijgen.
 
-            Waarom geef ik deze workshop? Ik denk dat we terecht trots mogen zijn op Vlaanderen als een van de overheden die het meest inzet op interoperabiliteit en open data.
-            Maar als je daaronder kijkt, zie je dat we vooral de buitenste schil en de publicatie ervan via gestandaardiseerde modellen aanpakken. Voor veel doeleinden is
-            dat perfect in orde, maar overheidsapplicaties staan in de meeste gevallen niet op zichzelf. Hoe dieper we in die kern gaan en hoe ouder de applicaties worden en veranderen door regelgeving, hoe verder ze van die buitenste schil af staan.
+            Waarom geef ik deze workshop? Er lopen in Vlaanderen initiatieven rond interoperabiliteit en open data. Ik wil kijken naar de uitdagingen die daaronder liggen:
+            overheidsapplicaties staan vaak niet op zichzelf, en interne datamodellen veranderen mee met de regelgeving. Een gedeeld publicatiemodel lost die integratievraagstukken niet automatisch op.
         </aside>
     </section>
     <section>
@@ -249,11 +249,11 @@ organization: Departement Omgeving
             Over verschillende beleidsdomeinen, toepassingen en regelgevingen heen worden gelijknamige termen gebruikt met een verschillende betekenis.
             {.medium}
 
-            *v.b. stamdossier, aangifte, dossier, basisdossier, ...*
+            *bv. stamdossier, aangifte, dossier, basisdossier, ...*
         {% endmarkdown %}
         <aside class="notes">
             Overheidsapplicaties zijn gelijkaardig. We spreken over data die soms 10 jaar of langer moet meegaan. En historisch of tussen applicaties door heb je gelijkaardige termen zoals 'dossier', 'basisdossier',
-            'stamdossier' en 'aangifte' - maar liggen die vaak niet per applicatie gelijk.
+            'stamdossier' en 'aangifte' - maar hebben die per applicatie vaak een andere betekenis.
         </aside>
     </section>
     <section>
@@ -264,8 +264,8 @@ organization: Departement Omgeving
         <img src="./images/ai-gebruik.svg" alt="Zonder expliciete afspraken moet een AI-agent betekenis interpreteren. Gedeelde datamodellen en standaarden geven expliciete betekenis en beperken de ruimte voor aannames." style="width: 1100px; height: auto;">
         <aside class="notes">
             Hier ga ik niet diep op in, maar net zoals wij blokkades ervaren in de communicatie met andere partners, heeft AI daar ook last van.
-            Als we ervoor kunnen zorgen dat we op een uniforme en gelijke manier kunnen communiceren en data modellering uitoefenen dan zorgen we er ook
-            voor dat AI-agenten deze standaardisaties begrijpen en kunnen volgen zonder zelf keuzes te maken.
+            Gedeelde datamodellen en expliciete afspraken kunnen ambiguïteit verminderen en AI-systemen meer gestructureerde context bieden.
+            Dat garandeert niet dat elk systeem die context correct interpreteert; toets de uitkomsten dus nog steeds.
         </aside>
     </section>
 </section>
@@ -274,17 +274,14 @@ organization: Departement Omgeving
     <section>
     {% markdown %}
         ## Interoperabiliteit
-        > Interoperabiliteit is het vermogen van verschillende computersystemen of programma's om naadloos informatie uit te wisselen op een manier die **toegankelijk**, **leesbaar** en **begrijpelijk** is voor andere systemen.
+        > In de context van data: het vermogen van verschillende systemen om informatie uit te wisselen die **toegankelijk**, **leesbaar** en **begrijpelijk** is voor de ontvanger.
 
-        Of samengevat: een uniforme en gestandaardiseerde manier van **informatie**uitwisseling
+        Daarvoor zijn afspraken nodig over toegang, formaat en betekenis.
         {.medium}
         {% endmarkdown %}
         <aside class="notes">
-            De titel van deze workshop bevat het woord interoperabiliteit. Het woord bestaat al heel lang, zelfs al in de jaren 60 toen het gebruikt werd om aan te geven
-            dat in een militaire context bepaalde onderdelen makkelijk moesten kunnen samenwerken en hergebruikt worden.
-
-            In de context van gegevensuitwisseling is interoperabiliteit letterlijk gedefinieerd als het vermogen van verschillende systemen om informatie uit te wisselen die toegankelijk, leesbaar en begrijpelijk is voor anderen.
-            Wat eigenlijk neerkomt dat we op een uniforme en gestandaardiseerde manier 'informatie' kunnen uitwisselen.
+            Interoperabiliteit wordt in verschillende kaders op verschillende manieren omschreven. Voor deze workshop gebruik ik een praktische werkdefinitie die focust op informatie-uitwisseling:
+            de ontvangende partij moet toegang krijgen tot de gegevens, ze kunnen lezen en hun betekenis kunnen begrijpen.
         </aside>
     </section>
     <section>
@@ -336,7 +333,8 @@ organization: Departement Omgeving
             Maar net zoals bij de beschrijving van een smartphone krijg je altijd vervolgvragen. En krijg je die niet, dan werk je verder op basis van kennis die misschien niet overeenkomt met
             wat je bedoelt. Bij een handleiding is het net zo: als er ergens een term of beschrijving staat waarvan je al gehoord hebt, ga je niet verder lezen om te ontdekken wat die term betekent.
 
-            Omdat niemand staat te springen om duizenden pagina's handleidingen te schrijven of te lezen voor elke usecase van een afnemer, willen we dat de data zichzelf beschrijft. Zo hoef je geen handleiding door te zoeken om te weten wat alles betekent.
+            Machineleesbare beschrijvingen en gedeelde vocabularia kunnen helpen om termen en relaties terug te vinden. Ze maken gegevens niet vanzelf volledig zelfverklarend:
+            toepassingsprofielen, bedrijfscontext en documentatie blijven nodig.
         </aside>
     </section>
     <section>
@@ -360,18 +358,18 @@ organization: Departement Omgeving
     <section>
         {% markdown %}
         ## Linked Data
-        ### Wat is Linked (Open) Data (LOD)?
+        ### Wat is Linked Open Data (LOD)?
         ![](./images/grafik.png)
         {% endmarkdown %}
         <aside class="notes">
-            De tekening die je hier ziet staan beschrijft eigenlijk. De eerste ster geeft aan dat je je data open moet kunnen stellen waar nodig en toegelaten aan externen.
-            De tweede ster gaat over de mogelijkheid voor machines, applicaties en waarschijnlijk nu ook AI-agenten om deze data uit te lezen.
-            De derde ster gaat dat je formaten en bestandstypen gebruiken die geen specifieke software vereisen.
-            Bij de vierde ster begint het interessant te worden voor ons. We gebruiken gestandaardiseerde formaten om deze data te beschrijven op een manier die makkelijk toelaat om naar andere concepten te linken.
+            De tekening toont het 5-sterrenmodel voor open data. Eén ster betekent dat data op het web beschikbaar is onder een open licentie.
+            Twee sterren voegen gestructureerde, machineleesbare data toe; drie sterren gebruiken daarvoor een open, niet-proprietair formaat.
+            Met vier sterren gebruik je URI's om zaken te identificeren, zodat anderen ernaar kunnen verwijzen.
+            Vijf sterren betekent dat je je data linkt aan andere data om context te bieden.
 
-            De laatste belangrijke ster gaat over het gebruik van open standaarden om gegevens te beschrijven. Met andere woorden: in plaats van zelf een handleiding te schrijven voor zaken die overal ter wereld
-            of bij de Vlaamse overheid worden gebruikt, verwijs je naar standaarden die op hun beurt andere standaarden gebruiken om iets te beschrijven.
-            Je verwijst ook naar data en geeft als het ware de locatie of weblink waar die gegevens te vinden zijn.
+            Linked Data en Open Data hangen samen, maar zijn niet hetzelfde: Linked Data draait om identificeerbare zaken en links; Open Data om de voorwaarden waaronder gegevens hergebruikt mogen worden.
+            Een open standaard gebruiken is op zichzelf dus niet de vijfde ster. Publiceer gegevens alleen open wanneer dat rechtmatig en verantwoord is.
+            Bron: https://5stardata.info/en/
         </aside>
     </section>
     <section>
@@ -387,12 +385,16 @@ organization: Departement Omgeving
     {% markdown %}
         ## Linked Data
         ### RDF (Resource Description Framework)
-        **URI** identificeert gelijke concepten
+        **IRI** (een URI met ondersteuning voor internationale tekens) identificeert een resource; dezelfde IRI kan die resource in meerdere triples aanduiden.
 
         <object data="./images/lod6.svg" type="image/svg+xml" style="width: 100%; border: none;"></object>
 
-        *Anders dan JSON, Spreadsheet, database waar elke kolom een stukje tekst is*
+        *RDF maakt resources en relaties expliciet; andere formaten kunnen ook gestructureerde data bevatten.*
     {% endmarkdown %}
+    <aside class="notes">
+        In RDF 1.1 worden IRIs gebruikt; een literal kan niet als subject optreden.
+        Bron: https://www.w3.org/TR/rdf11-concepts/
+    </aside>
     </section>
     <section>
     {% markdown %}
@@ -416,10 +418,14 @@ organization: Departement Omgeving
     {% markdown %}
         ## Linked Data
         ### RDF (Resource Description Framework)
-        Niet atomaire **objecten** kunnen op zichzelf ook **subject** zijn
+        Een IRI of blank node kan **subject** en **object** zijn; een literal kan alleen **object** zijn
 
         <object data="./images/lod3.svg" type="image/svg+xml" style="width: 60%; border: none;"></object>
     {% endmarkdown %}
+    <aside class="notes">
+        Een RDF-triple heeft een IRI of blank node als subject; een literal is alleen toegestaan als object.
+        Bron: https://www.w3.org/TR/rdf11-concepts/
+    </aside>
     </section>
     <section>
     {% markdown %}
@@ -603,7 +609,7 @@ organization: Departement Omgeving
 <section>
     <section>
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Silo's doorbreken
         - Een verkeerstelling, een schooldoorlichting, een premieaanvraag, een EPC, een erkenning, een vergunning, een subsidie, ...
         - Elk agentschap, elke toepassing krijgt een **eigen datamodel**
@@ -617,7 +623,7 @@ organization: Departement Omgeving
     </section>
     <section id="vocabularium">
         {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Vocabularium, ontologie, knowledge graph
         **Vocabularium**
         > Een **herbruikbare verzameling termen** met URI's en definities.
@@ -642,7 +648,7 @@ organization: Departement Omgeving
     </section>
     <section class="ontologie-model">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie klassen als blauwdruk
 
         ```mermaid
@@ -670,7 +676,7 @@ organization: Departement Omgeving
     </section>
     <section class="ontologie-model">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie klassen als blauwdruk ...
 
         **Requirement wijzigt waarbij een installatie meerdere apparaten kan hebben**
@@ -682,7 +688,7 @@ organization: Departement Omgeving
     </section>
     <section class="ontologie-model">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie klassen als blauwdruk ...
 
         **Requirement wijzigt waarbij een installatie meerdere apparaten kan hebben**
@@ -713,7 +719,7 @@ organization: Departement Omgeving
     </section>
     <section class="ontologie-model">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie klassen als blauwdruk ...
 
         **Requirement wijzigt waarbij een apparaat en installatie hetzelfde zijn**
@@ -738,7 +744,7 @@ organization: Departement Omgeving
     </section>
     <section id="ontologie-relaties" class="ontologie-model">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie relaties als hulp
 
         **We kennen de relaties, maar niet de typering.**
@@ -764,7 +770,7 @@ organization: Departement Omgeving
     </section>
     <section id="ontologie-relaties-documentatie">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie relaties als hulp ...
         ![Uittreksel uit de PROV-O-documentatie van prov:used met definitie, beschrijving, domain prov:Activity en range prov:Entity](./images/documentatie-prov-used.png){.slide-screenshot style="width: 1050px; height: auto;"}
 
@@ -780,7 +786,7 @@ organization: Departement Omgeving
     </section>
     <section id="ontologie-relaties-documentatie-associatie">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie relaties als hulp ...
         ![Uittreksel uit de PROV-O-documentatie van prov:wasAssociatedWith met definitie, beschrijving, domain prov:Activity en range prov:Agent](./images/documentatie-prov-was-associated-with.png){.slide-screenshot style="width: 1050px; height: auto;"}
 
@@ -797,7 +803,7 @@ organization: Departement Omgeving
     </section>
     <section id="ontologie-relaties-afgeleid" class="ontologie-model">
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Ontologie relaties als hulp ...
 
         ```mermaid
@@ -821,7 +827,7 @@ organization: Departement Omgeving
     </section>
     <section>
     {% markdown %}
-        ## Standardisaties en modellen
+        ## Standaardisaties en modellen
         ### Piramide
     {% endmarkdown %}
         <img src="./images/standaarden-piramide.svg" alt="Piramide met van onder naar boven: internationale standaarden, Vlaamse overheid (OSLO), entiteit, beleidsdomein en toepassing" style="height: 400px">
