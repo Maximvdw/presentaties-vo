@@ -7,5 +7,12 @@ export default function () {
 
   if (!Number.isInteger(slidesEmbed?.id) || slidesEmbed.id <= 0) throw new Error('De webinhoud met de slides ontbreekt in claper-polls.json.');
 
-  return { modelMatchingEvent: event, modelMatchingQuiz, slidesEmbed };
+  const modelMatchingImages = {
+    4: { src: './images/model-sosa.png', alt: 'SOSA-diagram met de richting tussen Observation en Sensor' },
+    5: { src: './images/model-sosa.png', alt: 'SOSA-diagram met de relaties naar ObservableProperty' },
+    6: { src: './images/documentatie-prov-used.png', alt: 'PROV-O-documentatie van used: Activity gebruikt Entity' },
+    7: { src: './images/documentatie-prov-used.png', alt: 'PROV-O-documentatie van used: Activity gebruikt Entity' },
+  };
+
+  return { modelMatchingEvent: event, modelMatchingQuiz, modelMatchingImages, slidesEmbed };
 }

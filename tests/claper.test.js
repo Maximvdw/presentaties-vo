@@ -4,6 +4,20 @@ import { spawnSync } from 'node:child_process';
 import configureEleventy from '../.eleventy.js';
 import { initClaper } from '../js/claper.js';
 
+test('quiz slides can include documentation without changing their result target', async () => {
+  const shortcodes = new Map();
+  await configureEleventy({
+    addShortcode: (name, render) => shortcodes.set(name, render),
+    addFilter() {}, setLibrary() {}, addPassthroughCopy() {},
+    addWatchTarget() {}, setServerOptions() {}, ignores: new Set(),
+  });
+  const render = shortcodes.get('claperQuiz');
+  const withImage = render('ytngm', 8, 4, 'Vraag', { src: './images/model-sosa.png', alt: 'SOSA-diagram' });
+  assert.match(withImage, /data-claper-quiz="8" data-claper-question="4"/);
+  assert.match(withImage, /<img class="claper-quiz-documentation" src="\.\/images\/model-sosa\.png" alt="SOSA-diagram">/);
+  assert.doesNotMatch(render('ytngm', 8, 1, 'Vraag'), /claper-quiz-documentation/);
+});
+
 test('MCP forwards all interaction types and rejects unknown kinds before sending requests', () => {
   const calls = ['claper_open', 'claper_close'].flatMap((name) =>
     ['poll', 'quiz', 'form', 'embed', 'word_cloud', 'invalid'].map((kind) => ({

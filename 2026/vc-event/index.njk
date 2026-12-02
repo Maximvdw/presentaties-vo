@@ -41,12 +41,6 @@ organization: Departement Omgeving
     .reveal .ontologie-model .mermaid .edgeLabel .label span {
         background: #fff8df !important;
     }
-    .reveal .slides section[data-claper-poll="12"] h2.claper-poll-title {
-        font-size: 1.35em;
-        padding-left: 12px;
-        padding-right: 12px;
-        white-space: nowrap;
-    }
     .reveal #takeaways .takeaway-card h3 {
         position: static;
         margin: 0.3em 0;
@@ -399,10 +393,32 @@ organization: Departement Omgeving
     </section>
 </section>
 
-{% claperPoll "ytngm", 11, "", 1 %}
+<section data-claper-activate="form:5" data-claper-event="ytngm" data-claper-kind="form" data-claper-live>
+    <h2>Even kennismaken</h2>
+    <div class="row" style="align-items: center;">
+        <div class="col-half">
+        {% markdown %}
+            Vul twee korte vragen in via het **formulier in Claper**:
 
-<!-- Poll over linked data om te polsen naar hun kennis -->
-{% claperPoll "ytngm", 12, "", 2 %}
+            - Wat is je voornaamste functie?
+            - Hoe vertrouwd ben je met Linked Data?
+
+            Je kunt antwoorden terwijl we verdergaan.
+            {.medium}
+        {% endmarkdown %}
+        </div>
+        <div class="col-half">
+            <div class="claper-join claper-join--large">
+                <div class="claper-qr">{% qrcode "https://claper.maximvdw.be/e/ytngm" %}</div>
+                <p class="claper-join-url">claper.maximvdw.be/e/<strong>ytngm</strong></p>
+            </div>
+        </div>
+    </div>
+    <aside class="notes">
+        Deelnemers beantwoorden beide vragen in vrije tekst. Het formulier blijft open tot de volgende
+        Claper-interactie wordt geopend. De antwoorden zijn zichtbaar in het beheer van Claper.
+    </aside>
+</section>
 
 <section>
     <section>
@@ -431,11 +447,20 @@ organization: Departement Omgeving
         <object data="./images/subject-predicate-object.svg" type="image/svg+xml" style="width: 100%; border: none;"></object>
     {% endmarkdown %}
     </section>
-        <section>
+    <section>
     {% markdown %}
         ## Linked Data
         ### RDF (Resource Description Framework)
-        **IRI** identificeert een resource; dezelfde IRI kan die resource in meerdere triples aanduiden.
+        **Subjects** worden beschreven met **predicates** die naar **objecten** verwijzen
+
+        <object data="./images/lod2.svg" type="image/svg+xml" style="width: 100%; border: none;"></object>
+    {% endmarkdown %}
+    </section>
+    <section>
+    {% markdown %}
+        ## Linked Data
+        ### RDF (Resource Description Framework)
+        **URI** identificeert een resource; dezelfde URI kan die subject in meerdere triples aanduiden.
 
         <object data="./images/lod6.svg" type="image/svg+xml" style="width: 100%; border: none;"></object>
 
@@ -445,15 +470,6 @@ organization: Departement Omgeving
         In RDF 1.1 worden IRIs gebruikt; een literal kan niet als subject optreden.
         Bron: https://www.w3.org/TR/rdf11-concepts/
     </aside>
-    </section>
-    <section>
-    {% markdown %}
-        ## Linked Data
-        ### RDF (Resource Description Framework)
-        **Subjects** worden beschreven met **predicates** die naar **objecten** verwijzen
-
-        <object data="./images/lod2.svg" type="image/svg+xml" style="width: 100%; border: none;"></object>
-    {% endmarkdown %}
     </section>
     <section>
     {% markdown %}
@@ -634,6 +650,25 @@ organization: Departement Omgeving
     }
     #begrippenquiz .claper-live {
         gap: 24px;
+    }
+    #begrippenquiz .claper-slide--documented .claper-poll-title {
+        font-size: 0.85em;
+    }
+    #begrippenquiz .claper-slide--documented .claper-live {
+        flex-direction: column;
+        gap: 8px;
+        height: auto;
+    }
+    #begrippenquiz .claper-quiz-documentation {
+        width: 100%;
+        height: 330px;
+        object-fit: contain;
+    }
+    #begrippenquiz .claper-slide--documented .claper-results {
+        width: 100%;
+    }
+    #begrippenquiz .claper-quiz-documentation ~ .claper-join {
+        display: none;
     }
     #begrippenquiz .claper-bar {
         grid-template-columns: minmax(0, 1fr) 110px 65px;
@@ -1028,11 +1063,10 @@ organization: Departement Omgeving
             Een verkeersteller registreert passerende auto's. De meting staat in een **draaiboek** en de resultaten komen in een **verkeersrapport**.
             {.medium}
 
-            Kies voor elke situatie de **best passende klasse voor de beschreven rol**.
-            De opties bevatten Nederlandse vertalingen van officiële klassedefinities.
+            Kies eerst de **best passende klasse**. Beoordeel daarna relaties met behulp van de documentatie op de slides.
             {.medium}
 
-            **3 vragen · 3 minuten**
+            **7 vragen · ongeveer 7 minuten**
             {.medium}
             {% endmarkdown %}
             {% if modelMatchingQuiz.id %}
@@ -1049,6 +1083,7 @@ organization: Departement Omgeving
                 Elke vraag noemt het te gebruiken model en vraagt naar een specifieke rol. Een object kan immers in meer dan één model en met meerdere types beschreven worden.
                 Laat deelnemers de definities lezen voordat je de antwoorden bespreekt. Bij de lokale versie en bij de Claper-resultaten markeert de volgende klik het juiste antwoord.
                 Een Claper-quiz verloopt in eigen tempo: het wisselen van resultaatslide stuurt deelnemers niet naar een volgende quizvraag.
+                Toon de documentatie bij de relatievragen terwijl deelnemers die beantwoorden. De vraag op hun toestel bevat ook de nodige context.
             </aside>
         </section>
         <section id="begrippenquiz-definities">
@@ -1077,12 +1112,15 @@ organization: Departement Omgeving
         </section>
         {% for question in modelMatchingQuiz.questions %}
             {% if modelMatchingQuiz.id %}
-                {% claperQuiz modelMatchingEvent, modelMatchingQuiz.id, loop.index, question.title %}
+                {% claperQuiz modelMatchingEvent, modelMatchingQuiz.id, loop.index, question.title, modelMatchingImages[loop.index] %}
             {% else %}
-        <section class="claper-slide--quiz matching-local-question">
+        <section class="claper-slide--quiz matching-local-question{% if modelMatchingImages[loop.index] %} claper-slide--documented{% endif %}">
             <h2 class="claper-poll-title">{{ question.title }}</h2>
             <span class="fragment claper-reveal" data-fragment-index="0" aria-hidden="true"></span>
             <div class="claper-live">
+                {% if modelMatchingImages[loop.index] %}
+                <img class="claper-quiz-documentation" src="{{ modelMatchingImages[loop.index].src }}" alt="{{ modelMatchingImages[loop.index].alt }}">
+                {% endif %}
                 <div class="claper-results">
                     <ol class="matching-options">
                         {% for option in question.options %}
@@ -1115,6 +1153,11 @@ organization: Departement Omgeving
                 Antwoord 1: sosa:Sensor. De verkeersteller registreert de passage van voertuigen en vervult hier de rol van meetapparaat.
                 Antwoord 2: p-plan:Step. Het draaiboek is een Plan. De concrete uitvoering van de verkeersmeting is een p-plan:Activity, die je met correspondsToStep aan de geplande Step koppelt.
                 Antwoord 3: prov:Entity. Het maken of corrigeren van het rapport is een Activity. Het verantwoordelijke labo of de medewerker kan een Agent zijn.
+                Antwoord 4: ja. madeBySensor vertrekt van de Observation naar de Sensor; madeObservation loopt omgekeerd.
+                Antwoord 5: nee. observedProperty vertrekt van de Observation, niet van de Sensor. Een Sensor verbindt met een ObservableProperty via observes.
+                Antwoord 6: ja. De concrete telling kan naast sosa:Observation ook prov:Activity zijn; de gebruikte verkeersteller kan ook prov:Entity zijn.
+                Antwoord 7: nee. used beschrijft de activiteit die de entiteit gebruikt, niet de omgekeerde richting.
+                Domein en bereik zijn in RDF/OWL geen gesloten validatieregels: ze leiden types af. Een verkeerd gerichte uitspraak is hier geen correcte beschrijving van de bedoelde situatie, niet noodzakelijk een formele inconsistentie.
                 Een planstap en een uitvoering krijgen een afzonderlijke identiteit. Je vervangt de Step dus niet door een Activity zodra de taak uitgevoerd wordt.
                 Dezelfde concrete uitvoering kan ook een prov:Activity zijn: p-plan:Activity is daarvan een subklasse. Dit is geen keuze tussen elkaar uitsluitende modellen.
                 SOSA-vertalingen: de skos:definition van Sample, Sensor en ObservableProperty in https://www.w3.org/ns/sosa/sosa.ttl.

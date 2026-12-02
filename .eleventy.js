@@ -186,11 +186,12 @@ export default async function (eleventyConfig) {
 
   // Results of one question of a Claper quiz (`question` is 1-based). The correct answer is marked
   // after one more step (the .claper-reveal fragment), so the room can guess first.
-  eleventyConfig.addShortcode("claperQuiz", (code, quiz, question, title = "") =>
-    `<section class="claper-slide claper-slide--poll claper-slide--quiz" ${claperAttrs(code, "", "quiz")} data-claper-quiz="${quiz}" data-claper-question="${question}">
+  eleventyConfig.addShortcode("claperQuiz", (code, quiz, question, title = "", image = null) =>
+    `<section class="claper-slide claper-slide--poll claper-slide--quiz${image ? " claper-slide--documented" : ""}" ${claperAttrs(code, "", "quiz")} data-claper-quiz="${quiz}" data-claper-question="${question}">
     <h2 class="claper-poll-title">${title}</h2>
     <span class="fragment claper-reveal" aria-hidden="true"></span>
     <div class="claper-live">
+        ${image ? `<img class="claper-quiz-documentation" src="${image.src}" alt="${image.alt}">` : ""}
         <div class="claper-results" aria-live="polite"></div>
         ${claperJoin(code, "small")}
     </div>
