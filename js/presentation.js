@@ -4,6 +4,13 @@
 
 const max_scale = 5; // Maximum zoom level
 
+export function initDownloadDialog() {
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has('download') || params.has('export') || params.has('print-pdf')) return;
+
+  document.querySelector('.download-dialog').showModal();
+}
+
 // Initialize presentation features after Reveal.js is ready
 export function initPresentation({ initialize }) {
   const revealRoot = document.querySelector('.reveal');

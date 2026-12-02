@@ -18,19 +18,34 @@
   
   
   
-  <body>
+  <body data-presentation>
     <link rel="stylesheet" href="/presentaties-vo/reveal.js/dist/reset.css">
     <link rel="stylesheet" href="/presentaties-vo/reveal.js/dist/reveal.css">
     
     <link rel="stylesheet" href="/presentaties-vo/reveal.js/plugin/highlight/monokai.css">
     
-    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-theme.css?1796137558">
-    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-icons.css?1796137558">
+    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-theme.css?1796207353">
+    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-icons.css?1796207353">
     
     
     
-    <link rel="stylesheet" href="/presentaties-vo/css/claper.css?1796137558">
+    <link rel="stylesheet" href="/presentaties-vo/css/claper.css?1796207353">
+    <link rel="stylesheet" href="/presentaties-vo/css/download-dialog.css?1796207353">
     
+
+    
+    <dialog class="download-dialog" aria-labelledby="download-dialog-title">
+      <h2 id="download-dialog-title">Presentatie bekijken of downloaden</h2>
+      <p>Hoe wilt u deze presentatie bekijken?</p>
+      <div class="download-dialog__actions">
+        
+        <a class="download-dialog__primary" href="/presentaties-vo/output/2026-vc-event.pdf" download>Download de PDF</a>
+        
+        <form method="dialog">
+          <button type="submit">Bekijk de presentatie in HTML</button>
+        </form>
+      </div>
+    </dialog>
 
     <div class="reveal ">
       <div class="slides">
@@ -129,6 +144,16 @@
     }
     .reveal #takeaways .takeaway-summary {
         margin: 0;
+        font-size: 1em;
+        line-height: 1.25;
+    }
+    .reveal #takeaways .takeaway-callout {
+        margin: 0.65rem 0 0;
+        padding: 0.55rem 1rem;
+        border: 2px solid #ffc515;
+        border-radius: 8px;
+        background: #fff8df;
+        text-align: center;
         font-size: 1em;
         line-height: 1.25;
     }
@@ -441,9 +466,9 @@
         <section>
     <h2 id="linked-data" tabindex="-1">Linked Data</h2>
 <h3 id="rdf-(resource-description-framework)" tabindex="-1">RDF (Resource Description Framework)</h3>
-<p><strong>IRI</strong> (een URI met ondersteuning voor internationale tekens) identificeert een resource; dezelfde IRI kan die resource in meerdere triples aanduiden.</p>
+<p><strong>IRI</strong> identificeert een resource; dezelfde IRI kan die resource in meerdere triples aanduiden.</p>
 <p><object data="./images/lod6.svg" type="image/svg+xml" style="width: 100%; border: none;"></object></p>
-<p><em>RDF maakt resources en relaties expliciet; andere formaten kunnen ook gestructureerde data bevatten.</em></p>
+<p><em>RDF maakt resources en relaties expliciet</em></p>
 
     <aside class="notes">
         In RDF 1.1 worden IRIs gebruikt; een literal kan niet als subject optreden.
@@ -1338,7 +1363,7 @@ Gericht op industrie en de Vlaamse Overheid<br>
     </section>
 </section>
 
-<section id="takeaways" data-claper-activate="form:4">
+<section id="takeaways" data-claper-activate="embed:1">
     <h2 id="interoperabele-overheidsapplicaties" tabindex="-1">Interoperabele Overheidsapplicaties</h2>
 
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: start; margin-top: 0.5rem;">
@@ -1364,6 +1389,7 @@ Gericht op industrie en de Vlaamse Overheid<br>
             <p>Breid ze gericht uit en spreek samen af hoe je ze toepast.</p>
         </div>
     </div>
+    <p class="takeaway-callout"><strong>Maak toekomstbestendigheid van de applicatie en data een use case.</strong></p>
     <div style="display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; margin-top: 0.5rem;">
         <p class="takeaway-summary"><strong>Hergebruik modellen · breid gericht uit · spreek samen af</strong></p>
         <div style="text-align: center;">
@@ -1391,9 +1417,9 @@ Gericht op industrie en de Vlaamse Overheid<br>
     </script>
     
     <script type="module">
-      import { default as Mermaid } from '/presentaties-vo/js/mermaid/mermaid.esm.min.mjs?1796137558';
-      import { initPresentation, initMermaid } from '/presentaties-vo/js/presentation.js?1796137558';
-      import { initClaper } from '/presentaties-vo/js/claper.js?1796137558';
+      import { default as Mermaid } from '/presentaties-vo/js/mermaid/mermaid.esm.min.mjs?1796207353';
+      import { initPresentation, initMermaid, initDownloadDialog } from '/presentaties-vo/js/presentation.js?1796207353';
+      import { initClaper } from '/presentaties-vo/js/claper.js?1796207353';
       
       // Make mermaid available globally
       window.mermaidInstance = Mermaid;
@@ -1435,6 +1461,7 @@ Gericht op industrie en de Vlaamse Overheid<br>
 
       // Initialize presentation
       const urlParams = new URLSearchParams(window.location.search);
+      initDownloadDialog();
 
       if (urlParams.has('presenter') || window.location.search.indexOf('presenter') > -1) {
         // Presenter mode: linear navigation, hide controls and use compact slide numbering

@@ -1,0 +1,56 @@
+.download-dialog {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 2rem));
+  padding: 2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #1a1a1a;
+  background: #fff;
+  font-family: "Flanders Art Sans", Arial, sans-serif;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%);
+}
+
+.download-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.download-dialog h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+.download-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.download-dialog__actions p {
+  width: 100%;
+  margin: 0;
+}
+
+.download-dialog__actions a,
+.download-dialog__actions button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  border: 2px solid #0055a4;
+  border-radius: 0.25rem;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.download-dialog__actions a {
+  color: #fff;
+  background: #0055a4;
+}
+
+.download-dialog__actions button {
+  color: #0055a4;
+  background: #fff;
+}

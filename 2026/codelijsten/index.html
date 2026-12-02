@@ -18,20 +18,35 @@
   
   
   
-  <body>
+  <body data-presentation>
     <link rel="stylesheet" href="/presentaties-vo/reveal.js/dist/reset.css">
     <link rel="stylesheet" href="/presentaties-vo/reveal.js/dist/reveal.css">
     
     <link rel="stylesheet" href="/presentaties-vo/reveal.js/plugin/highlight/monokai.css">
     
     
-    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-theme.css?1796137558">
-    <link rel="stylesheet" href="/presentaties-vo/css/omgeving-theme.css?1796137558">
-    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-icons.css?1796137558">
+    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-theme.css?1796207353">
+    <link rel="stylesheet" href="/presentaties-vo/css/omgeving-theme.css?1796207353">
+    <link rel="stylesheet" href="/presentaties-vo/css/vlaanderen-icons.css?1796207353">
     
     
-    <link rel="stylesheet" href="/presentaties-vo/css/claper.css?1796137558">
+    <link rel="stylesheet" href="/presentaties-vo/css/claper.css?1796207353">
+    <link rel="stylesheet" href="/presentaties-vo/css/download-dialog.css?1796207353">
     
+
+    
+    <dialog class="download-dialog" aria-labelledby="download-dialog-title">
+      <h2 id="download-dialog-title">Presentatie bekijken of downloaden</h2>
+      <p>Hoe wilt u deze presentatie bekijken?</p>
+      <div class="download-dialog__actions">
+        
+        <a class="download-dialog__primary" href="/presentaties-vo/output/2026-codelijsten.pdf" download>Download de PDF</a>
+        
+        <form method="dialog">
+          <button type="submit">Bekijk de presentatie in HTML</button>
+        </form>
+      </div>
+    </dialog>
 
     <div class="reveal omgeving">
       <div class="slides">
@@ -431,9 +446,9 @@ flowchart LR
     </script>
     
     <script type="module">
-      import { default as Mermaid } from '/presentaties-vo/js/mermaid/mermaid.esm.min.mjs?1796137558';
-      import { initPresentation, initMermaid } from '/presentaties-vo/js/presentation.js?1796137558';
-      import { initClaper } from '/presentaties-vo/js/claper.js?1796137558';
+      import { default as Mermaid } from '/presentaties-vo/js/mermaid/mermaid.esm.min.mjs?1796207353';
+      import { initPresentation, initMermaid, initDownloadDialog } from '/presentaties-vo/js/presentation.js?1796207353';
+      import { initClaper } from '/presentaties-vo/js/claper.js?1796207353';
       
       // Make mermaid available globally
       window.mermaidInstance = Mermaid;
@@ -475,6 +490,7 @@ flowchart LR
 
       // Initialize presentation
       const urlParams = new URLSearchParams(window.location.search);
+      initDownloadDialog();
 
       if (urlParams.has('presenter') || window.location.search.indexOf('presenter') > -1) {
         // Presenter mode: linear navigation, hide controls and use compact slide numbering
