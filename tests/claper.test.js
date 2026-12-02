@@ -231,7 +231,7 @@ test('QR overlay supports polls, vertical forms, dismissal and manual reopening'
   }
 });
 
-function presenterFixture(t, respond, search = '') {
+function presenterFixture(t, respond, search = '', formFirst = false) {
   const saved = Object.fromEntries(
     ['document', 'window', 'localStorage', 'fetch', 'setInterval', 'setTimeout', 'clearTimeout']
       .map((key) => [key, globalThis[key]])
@@ -249,12 +249,17 @@ function presenterFixture(t, respond, search = '') {
     hasAttribute: (name) => name === 'data-claper-event',
     querySelector: (selector) => selector === '.claper-results' ? results : null,
   };
-  let current = slide;
+  const form = {
+    dataset: { claperEvent: 'ytngm', claperKind: 'form', claperActivate: 'form:5' },
+    hasAttribute: (name) => name === 'data-claper-event',
+    querySelector: () => null,
+  };
+  let current = formFirst ? form : slide;
   const listeners = {};
   const root = { appendChild: (element) => elements.push(element) };
   globalThis.document = {
     hidden: false,
-    querySelectorAll: () => [slide],
+    querySelectorAll: () => formFirst ? [form, slide] : [slide],
     querySelector: (selector) => selector === '.reveal' ? root : null,
     createElement: () => ({
       classList: { toggle() {}, remove() {} },
@@ -292,6 +297,24 @@ function presenterFixture(t, respond, search = '') {
     },
   };
 }
+
+test('a form before configured slides uses the event control endpoint', async (t) => {
+  const { requests } = presenterFixture(t, undefined, '', true);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(requests, [
+    { url: '/control/start', body: { event: 'ytngm' } },
+    { url: '/control/activate', body: { event: 'ytngm', form: 5 } },
+  ]);
+});
+
+test('non-JSON control errors report the HTTP status', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const { elements } = presenterFixture(t, (url) => url.endsWith('/start')
+    ? { ok: true, json: async () => ({}) }
+    : { ok: false, status: 405, json: async () => { throw new SyntaxError('Invalid JSON'); } });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.match(elements.find((element) => element.className === 'claper-control-toast').textContent, /HTTP 405/);
+});
 
 test('poll notification uses the presentation number while activation uses the Claper ID', async (t) => {
   const { requests, elements } = presenterFixture(t);
