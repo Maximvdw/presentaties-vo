@@ -229,6 +229,12 @@ function createControl(defaults) {
     toastTimer = setTimeout(() => { toast.hidden = true; }, isError ? 6000 : 2500);
   };
 
+  if (!defaults.claperControl) {
+    notify('Claper: controladres ontbreekt in de presentatie', true);
+    console.warn('Claper control: controladres ontbreekt in de presentatie');
+    return null;
+  }
+
   notify('Claper: presentermodus actief');
 
   const post = async (path, body) => {
@@ -238,9 +244,12 @@ function createControl(defaults) {
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(CONTROL_TIMEOUT_MS)
     });
-    const json = await r.json();
-    if (!r.ok) throw new Error(json.error || `HTTP ${r.status}`);
-    return json;
+    if (!r.ok) {
+      let detail;
+      try { detail = (await r.json()).error; } catch { /* The server may return HTML instead of JSON. */ }
+      throw new Error(detail || `HTTP ${r.status}`);
+    }
+    return r.json();
   };
 
   // Start the event once per page load; activations wait for it.
@@ -419,7 +428,9 @@ export function initClaper(Reveal) {
 
   let visible = [];
   let cornerSource = null;
-  const activate = createControl(slides[0].dataset);
+  const first = slides[0].dataset;
+  const configured = slides.find((slide) => slide.dataset.claperEvent === first.claperEvent && slide.dataset.claperControl);
+  const activate = createControl({ ...first, claperControl: configured?.dataset.claperControl });
 
   // Prefer an earlier live slide in this stack over one in the previous section.
   const liveSlides = slides.filter((s) => s.hasAttribute('data-claper-live'));
