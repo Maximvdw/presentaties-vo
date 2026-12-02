@@ -1,5 +1,9 @@
 {
   "event": "ytngm",
+  "slidesEmbed": {
+    "id": 1,
+    "url": "https://maximvdw.be/presentaties-vo/output/2026-vc-event.pdf"
+  },
   "polls": [
     {
       "id": 10,

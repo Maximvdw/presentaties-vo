@@ -284,6 +284,9 @@ in Claper openen — de gsm's van het publiek wisselen dan mee.
    Op een section met verticale slides geldt het voor al die slides. Je krijgt bovenaan kort een
    melding ("Claper: vraag 2 geopend"), of een rode melding als het mislukt.
    Een quiz of formulier open je met `data-claper-activate="quiz:1"` of `"form:1"`.
+   Webinhoud gebruikt `"embed:1"` en een woordwolk `"word_cloud:1"` (met het ID uit Claper).
+   De controlservice ondersteunt deze types sinds v7 (2026-12-02). Woordwolken vereisen ook
+   ondersteuning in Claper zelf; de huidige 3.1.0-installatie antwoordt hiervoor met HTTP 501.
 3. Met de token toont een slide met `data-claper-reactions="clap"` de **reacties** die
    deelnemers sturen terwijl die slide openstaat: ze borrelen rechts op het scherm op. Je kiest
    welke types (`heart`, `clap`, `hundred`, `raisehand`, gescheiden door komma's); andere slides
@@ -422,7 +425,14 @@ npm run build
 
 In een nieuwe terminal: `npm run export`
 
-PDF bestanden worden opgeslagen in de `output/` directory.
+PDF-bestanden worden opgeslagen in `output/`. Voeg de gewenste PDF-bestanden toe aan Git;
+de build neemt ze mee naar de website. Cachebestanden en verborgen bestanden worden niet
+ingecheckt. De export maakt alle presentatie-PDF's opnieuw, zodat ook wijzigingen aan
+gedeelde stijlen en layouts worden meegenomen.
+
+Voeg `?download` toe aan een presentatie-URL om bezoekers te laten kiezen tussen de
+PDF downloaden en de presentatie in HTML bekijken. Als er geen PDF is ingecheckt,
+meldt het venster dat de PDF niet beschikbaar is.
 
 ## Reveal.js Features
 

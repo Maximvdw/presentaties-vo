@@ -1,7 +1,48 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { spawnSync } from 'node:child_process';
 import configureEleventy from '../.eleventy.js';
 import { initClaper } from '../js/claper.js';
+
+test('MCP forwards all interaction types and rejects unknown kinds before sending requests', () => {
+  const calls = ['claper_open', 'claper_close'].flatMap((name) =>
+    ['poll', 'quiz', 'form', 'embed', 'word_cloud', 'invalid'].map((kind) => ({
+      jsonrpc: '2.0', method: 'tools/call',
+      id: `${name}:${kind}`,
+      params: { name, arguments: { event: 'ytngm', kind, id: 7 } },
+    }))
+  );
+  const mockFetch = `
+    globalThis.fetch = async (url, options) => ({
+      ok: true,
+      json: async () => ({ url, body: JSON.parse(options.body) }),
+    });
+  `;
+  const result = spawnSync(process.execPath, [
+    '--import', `data:text/javascript,${encodeURIComponent(mockFetch)}`,
+    new URL('../scripts/claper-mcp.mjs', import.meta.url).pathname,
+  ], {
+    encoding: 'utf8',
+    input: calls.map((call) => JSON.stringify(call)).join('\n') + '\n',
+    env: { ...process.env, CLAPER_CONTROL_TOKEN: 'test-token', CLAPER_CONTROL_URL: 'https://control.example.test' },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const responses = result.stdout.trim().split('\n').map((line) => JSON.parse(line));
+  assert.equal(responses.length, calls.length);
+  for (const call of calls) {
+    const response = responses.find(({ id }) => id === call.id).result;
+    const { name, arguments: { kind } } = call.params;
+    if (kind === 'invalid') {
+      assert.equal(response.isError, true);
+      assert.match(response.content[0].text, /kind moet/);
+    } else {
+      assert.deepEqual(JSON.parse(response.content[0].text), {
+        url: `https://control.example.test/${name === 'claper_open' ? 'activate' : 'deactivate'}`,
+        body: { event: 'ytngm', [kind]: 7 },
+      });
+    }
+  }
+});
 
 test('QR overlay supports polls, vertical forms, dismissal and manual reopening', async (t) => {
   const shortcodes = new Map();
@@ -229,10 +270,10 @@ function presenterFixture(t, respond, search = '') {
   });
   return {
     requests, elements,
-    show: (poll) => {
+    show: (poll, activate) => {
       current = poll == null
         ? { dataset: {}, hasAttribute: () => false, parentElement: { closest: () => null } }
-        : { ...slide, dataset: { ...slide.dataset, claperPoll: String(poll), claperNumber: String(poll - 10) } };
+        : { ...slide, dataset: { ...slide.dataset, claperPoll: String(poll), claperNumber: String(poll - 10), claperActivate: activate } };
       return listeners.slidechanged();
     },
   };
@@ -247,6 +288,21 @@ test('poll notification uses the presentation number while activation uses the C
   });
   assert.equal(elements.find((element) => element.className === 'claper-control-toast').textContent,
     'Claper: vraag 1 geopend');
+});
+
+test('web content and word clouds activate by ID with localized notifications', async (t) => {
+  const { requests, elements, show } = presenterFixture(t);
+  await new Promise((resolve) => setImmediate(resolve));
+
+  for (const [kind, name] of [['embed', 'webinhoud'], ['word_cloud', 'woordwolk']]) {
+    show(11, `${kind}:7`);
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepEqual(requests.at(-1), {
+      url: '/control/activate', body: { event: 'ytngm', [kind]: 7 },
+    });
+    assert.equal(elements.find((element) => element.className === 'claper-control-toast').textContent,
+      `Claper: ${name} 7 geopend`);
+  }
 });
 
 test('slow startup and activation do not block navigation or queue outdated questions', async (t) => {

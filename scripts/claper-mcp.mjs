@@ -46,8 +46,13 @@ function checkId(id) {
   return id;
 }
 
-const KIND = { type: 'string', enum: ['poll', 'quiz', 'form'], description: 'Soort interactie' };
+const KIND = { type: 'string', enum: ['poll', 'quiz', 'form', 'embed', 'word_cloud'], description: 'Soort interactie' };
 const EVENT = { type: 'string', description: 'Eventcode, bv. "q6tdq"' };
+
+function checkKind(kind) {
+  if (!KIND.enum.includes(kind)) throw new Error(`kind moet een van ${KIND.enum.join(', ')} zijn`);
+  return kind;
+}
 
 const tools = {
   claper_status: {
@@ -101,22 +106,22 @@ const tools = {
     }
   },
   claper_open: {
-    description: 'Open een poll, quiz of formulier in Claper zodat deelnemers het zien (zoals de activeer-knop in /manage).',
+    description: 'Open een poll, quiz, formulier, webinhoud (embed) of woordwolk (word_cloud) in Claper (zoals de activeer-knop in /manage).',
     inputSchema: {
       type: 'object',
       properties: { event: EVENT, kind: KIND, id: { type: 'integer', description: 'Id van de interactie' } },
       required: ['event', 'kind', 'id']
     },
-    run: async ({ event, kind, id }) => control('/activate', { event: checkEvent(event), [kind]: checkId(id) })
+    run: async ({ event, kind, id }) => control('/activate', { event: checkEvent(event), [checkKind(kind)]: checkId(id) })
   },
   claper_close: {
-    description: 'Sluit een poll, quiz of formulier in Claper (zoals de deactiveer-knop in /manage).',
+    description: 'Sluit een poll, quiz, formulier, webinhoud (embed) of woordwolk (word_cloud) in Claper (zoals de deactiveer-knop in /manage).',
     inputSchema: {
       type: 'object',
       properties: { event: EVENT, kind: KIND, id: { type: 'integer', description: 'Id van de interactie' } },
       required: ['event', 'kind', 'id']
     },
-    run: async ({ event, kind, id }) => control('/deactivate', { event: checkEvent(event), [kind]: checkId(id) })
+    run: async ({ event, kind, id }) => control('/deactivate', { event: checkEvent(event), [checkKind(kind)]: checkId(id) })
   },
   claper_start: {
     description: 'Start een event waarvan de startdatum nog in de toekomst ligt (zet started_at op nu).',

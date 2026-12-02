@@ -5,8 +5,6 @@
  * Gebruikt decktape voor high-quality PDF export
  */
 
-import crypto from 'crypto';
-import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -15,7 +13,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const OUTPUT_DIR = path.join(__dirname, '..', 'output');
-const CACHE_EXT = '.pdfcache.json';
 const BASE_WIDTH = 1280;
 const BASE_HEIGHT = 720;
 const SITE_DIR = path.join(__dirname, '..', '_site');
@@ -25,19 +22,8 @@ let baseUrl = null;
 
 // runtime server handle is returned by startStaticServer()
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  '../node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs',
-  import.meta.url
-).toString();
-pdfjsLib.GlobalWorkerOptions.disableWorker = true;
-
-// Zorg dat output directory bestaat
-if (!fs.existsSync(OUTPUT_DIR)) {
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-}
-
-// Zoek alle HTML presentaties in _site (exclusief fonts en root index)
-function findPresentations(dir, baseDir = dir) {
+// Zoek alleen pagina's die de presentatielayout gebruiken.
+export function findPresentations(dir, baseDir = dir) {
   const results = [];
   const items = fs.readdirSync(dir);
 
@@ -46,15 +32,13 @@ function findPresentations(dir, baseDir = dir) {
     const stat = fs.statSync(fullPath);
 
     if (stat.isDirectory()) {
-      // Skip fonts directory
-      if (item === 'fonts' || item === 'css' || item === 'images' || item === 'reveal.js' || item === 'ICON_FONT') {
+      if (item.startsWith('.') || item === 'fonts' || item === 'css' || item === 'images' || item === 'reveal.js' || item === 'ICON_FONT') {
         continue;
       }
       results.push(...findPresentations(fullPath, baseDir));
     } else if (item === 'index.html') {
       const relativePath = path.relative(baseDir, dir);
-      // Skip root index (it's not a Reveal.js presentation anymore)
-      if (relativePath === '') {
+      if (relativePath === '' || !fs.readFileSync(fullPath, 'utf8').includes('<body data-presentation>')) {
         continue;
       }
       results.push(relativePath);
@@ -62,38 +46,6 @@ function findPresentations(dir, baseDir = dir) {
   }
 
   return results;
-}
-
-function findNearestNjk(presentation) {
-  const presParts = presentation.split('/');
-  // Walk up from deepest to shallowest
-  for (let i = presParts.length; i > 0; i--) {
-    const candidate = path.join(__dirname, '..', ...presParts.slice(0, i), 'index.njk');
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  // Try root content folder (e.g., 2026/index.njk)
-  if (presParts.length > 0) {
-    const candidate = path.join(__dirname, '..', presParts[0], 'index.njk');
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  return null;
-}
-
-function computeSourceHash(njkPath) {
-  try {
-    const hash = crypto.createHash('sha256');
-    const files = [
-      njkPath,
-      path.join(__dirname, '..', 'js', 'claper.js'),
-      path.join(__dirname, '..', 'css', 'claper.css'),
-    ];
-    for (const file of files) {
-      hash.update(fs.readFileSync(file));
-    }
-    return hash.digest('hex');
-  } catch (e) {
-    return null;
-  }
 }
 
 async function startStaticServer(preferredPort = 8080) {
@@ -226,22 +178,6 @@ async function exportPresentation(presentation, baseUrl) {
   const filename = `${presentation.replace(/\//g, '-')}.pdf`;
   const outputPath = path.join(OUTPUT_DIR, filename);
 
-  const njkPath = findNearestNjk(presentation);
-  const sourceHash = njkPath ? computeSourceHash(njkPath) : null;
-
-  const cachePath = outputPath + CACHE_EXT;
-  if (sourceHash && fs.existsSync(outputPath) && fs.existsSync(cachePath)) {
-    try {
-      const cacheData = JSON.parse(fs.readFileSync(cachePath, 'utf-8'));
-      if (cacheData.hash === sourceHash) {
-        console.log(`🟡 Cache hit: ${filename} (skip)`);
-        return;
-      }
-    } catch (e) {
-      // continue
-    }
-  }
-
   console.log(`\n📄 Exporteren: ${presentation}`);
   console.log(`   URL: ${url}`);
   console.log(`   Output: ${outputPath}`);
@@ -249,9 +185,6 @@ async function exportPresentation(presentation, baseUrl) {
   await runDecktape(url, outputPath);
   await compressPdf(outputPath);
 
-  if (sourceHash) {
-    try { fs.writeFileSync(cachePath, JSON.stringify({ hash: sourceHash, exported: new Date().toISOString() }, null, 2)); } catch (e) {}
-  }
 }
 
 async function main() {  
@@ -262,6 +195,17 @@ async function main() {
     console.error('❌ _site directory niet gevonden. Run eerst "npm run build"');
     process.exit(1);
   }
+
+  const presentations = findPresentations(SITE_DIR);
+  if (presentations.length === 0) {
+    console.log('⚠️  Geen presentaties gevonden in _site/');
+    return;
+  }
+  const filenames = presentations.map(presentation => presentation.replace(/\//g, '-') + '.pdf');
+  if (new Set(filenames).size !== filenames.length) {
+    throw new Error('Meerdere presentaties hebben dezelfde PDF-bestandsnaam.');
+  }
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
   const PREFERRED_PORT = parseInt(process.env.PORT, 10) || 8080;
 
@@ -277,31 +221,22 @@ async function main() {
     process.exit(1);
   }
 
-  // Vind alle presentaties
-  const presentations = findPresentations(SITE_DIR);
-  
-  if (presentations.length === 0) {
-    console.log('⚠️  Geen presentaties gevonden in _site/');
-    process.exit(0);
-  }
-
   console.log(`✅ Gevonden ${presentations.length} presentatie(s):\n`);
 
-  // Export elke presentatie
-  for (const presentation of presentations) {
-    try {
+  try {
+    for (const presentation of presentations) {
       await exportPresentation(presentation, baseUrl);
-    } catch (err) {
-      console.error(`❌ Fout bij exporteren van ${presentation}:`, err);
     }
+  } finally {
+    serverHandle.close();
   }
 
   console.log(`\n✨ PDF export voltooid! Bekijk de bestanden in: ${OUTPUT_DIR}`);
-  if (serverHandle) serverHandle.close();
-  process.exit(0);
 }
 
-main().catch(err => {
-  console.error('Fatal error:', err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch(err => {
+    console.error('Fatal error:', err);
+    process.exitCode = 1;
+  });
+}

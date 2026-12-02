@@ -4,7 +4,7 @@ title: "Interoperabele Overheidsapplicaties"
 subtitle: "Kennismaking met Linked Data voor toekomstbestendige datamodellering"
 summary: "In een datagedreven overheid is het essentieel dat applicaties probleemloos gegevens kunnen uitwisselen. Daarnaast moeten ze bestand zijn tegen wijzigende regelgeving. In deze workshop verkennen we wat applicaties en datamodellen 'interoperabel' maakt, en welke rol Linked Data daarin speelt. De workshop biedt een high-level overzicht van de betrokken technologieën, met aandacht voor zowel de voordelen als de nadelen waarmee rekening moet worden gehouden."
 presentationDate: 2026-12-03
-status: wip
+status: published
 theme: vlaanderen
 author: Maxim Van de Wynckel
 organization: Departement Omgeving
@@ -76,6 +76,16 @@ organization: Departement Omgeving
     }
     .reveal #takeaways .takeaway-summary {
         margin: 0;
+        font-size: 1em;
+        line-height: 1.25;
+    }
+    .reveal #takeaways .takeaway-callout {
+        margin: 0.65rem 0 0;
+        padding: 0.55rem 1rem;
+        border: 2px solid #ffc515;
+        border-radius: 8px;
+        background: #fff8df;
+        text-align: center;
         font-size: 1em;
         line-height: 1.25;
     }
@@ -385,11 +395,11 @@ organization: Departement Omgeving
     {% markdown %}
         ## Linked Data
         ### RDF (Resource Description Framework)
-        **IRI** (een URI met ondersteuning voor internationale tekens) identificeert een resource; dezelfde IRI kan die resource in meerdere triples aanduiden.
+        **IRI** identificeert een resource; dezelfde IRI kan die resource in meerdere triples aanduiden.
 
         <object data="./images/lod6.svg" type="image/svg+xml" style="width: 100%; border: none;"></object>
 
-        *RDF maakt resources en relaties expliciet; andere formaten kunnen ook gestructureerde data bevatten.*
+        *RDF maakt resources en relaties expliciet*
     {% endmarkdown %}
     <aside class="notes">
         In RDF 1.1 worden IRIs gebruikt; een literal kan niet als subject optreden.
@@ -1271,7 +1281,7 @@ organization: Departement Omgeving
     </section>
 </section>
 
-<section id="takeaways" data-claper-activate="form:4">
+<section id="takeaways" data-claper-activate="embed:{{ slidesEmbed.id }}">
     {% markdown %}
         ## Interoperabele Overheidsapplicaties
     {% endmarkdown %}
@@ -1298,6 +1308,7 @@ organization: Departement Omgeving
             <p>Breid ze gericht uit en spreek samen af hoe je ze toepast.</p>
         </div>
     </div>
+    <p class="takeaway-callout"><strong>Maak toekomstbestendigheid van de applicatie en data een use case.</strong></p>
     <div style="display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; margin-top: 0.5rem;">
         <p class="takeaway-summary"><strong>Hergebruik modellen · breid gericht uit · spreek samen af</strong></p>
         <div style="text-align: center;">

@@ -4,7 +4,7 @@
   {% set active_theme = theme or defaults.theme or 'vlaanderen' %}
   {# Use the date filter for builddate (Unix timestamp) for cache busting. #}
   {% set builddate = builddate or ('' | date('U')) %}
-  <body>
+  <body data-presentation>
     <link rel="stylesheet" href="{{ site.baseUrl }}/reveal.js/dist/reset.css">
     <link rel="stylesheet" href="{{ site.baseUrl }}/reveal.js/dist/reveal.css">
     {% if active_theme != 'vlaanderen' and active_theme != 'omgeving' and active_theme != 'vlaanderen-international' and active_theme %}
@@ -25,9 +25,26 @@
     <link rel="stylesheet" href="{{ site.baseUrl }}/css/vlaanderen-international-theme.css?{{ builddate }}">
     {% endif %}
     <link rel="stylesheet" href="{{ site.baseUrl }}/css/claper.css?{{ builddate }}">
+    <link rel="stylesheet" href="{{ site.baseUrl }}/css/download-dialog.css?{{ builddate }}">
     {% if custom_css %}
     <link rel="stylesheet" href="{{ custom_css }}?{{ builddate }}">
     {% endif %}
+
+    {% set pdf_filename = page.url | pdfFilename %}
+    <dialog class="download-dialog" aria-labelledby="download-dialog-title">
+      <h2 id="download-dialog-title">Presentatie bekijken of downloaden</h2>
+      <p>Hoe wilt u deze presentatie bekijken?</p>
+      <div class="download-dialog__actions">
+        {% if pdf_filename | pdfExists %}
+        <a class="download-dialog__primary" href="{{ site.baseUrl }}/output/{{ pdf_filename | urlencode }}" download>Download de PDF</a>
+        {% else %}
+        <p>De PDF is momenteel niet beschikbaar.</p>
+        {% endif %}
+        <form method="dialog">
+          <button type="submit">Bekijk de presentatie in HTML</button>
+        </form>
+      </div>
+    </dialog>
 
     <div class="reveal {% if active_theme == 'omgeving' %}omgeving{% elif active_theme == 'vlaanderen-international' %}vlaanderen-international{% endif %}">
       <div class="slides">
@@ -80,7 +97,7 @@
     
     <script type="module">
       import { default as Mermaid } from '{{ site.baseUrl }}/js/mermaid/mermaid.esm.min.mjs?{{ builddate }}';
-      import { initPresentation, initMermaid } from '{{ site.baseUrl }}/js/presentation.js?{{ builddate }}';
+      import { initPresentation, initMermaid, initDownloadDialog } from '{{ site.baseUrl }}/js/presentation.js?{{ builddate }}';
       import { initClaper } from '{{ site.baseUrl }}/js/claper.js?{{ builddate }}';
       
       // Make mermaid available globally
@@ -125,6 +142,7 @@
 
       // Initialize presentation
       const urlParams = new URLSearchParams(window.location.search);
+      initDownloadDialog();
 
       if (urlParams.has('presenter') || window.location.search.indexOf('presenter') > -1) {
         // Presenter mode: linear navigation, hide controls and use compact slide numbering

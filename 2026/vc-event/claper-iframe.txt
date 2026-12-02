@@ -1,0 +1,8 @@
+<iframe
+  src="https://maximvdw.be/presentaties-vo/output/2026-vc-event.pdf"
+  title="Interoperabele Overheidsapplicaties - PDF"
+  width="100%"
+  height="600"
+  style="border: 0;"
+  allowfullscreen
+></iframe>

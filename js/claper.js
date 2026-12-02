@@ -26,7 +26,8 @@
  * bar; `?claper-token=uit` forgets it. While it is set, showing a `claperPoll` slide,
  * or any section with `data-claper-activate="<poll id>"` (also applies to its vertical slides),
  * opens that poll in Claper. `data-claper-activate="quiz:<id>"` or `"form:<id>"` opens a quiz or
- * form instead, through the control endpoint (data-claper-control), so the audience's
+ * form instead; "embed:<id>" opens web content and "word_cloud:<id>" a word cloud.
+ * These use the control endpoint (data-claper-control), so the audience's
  * phones switch along. Opening the deck with a token also starts the Claper event if its start
  * date is still in the future (attendees otherwise see a countdown), so a dry run works any time.
  * With the token, a slide with `data-claper-reactions="clap"` (comma-separated: heart, clap, hundred,
@@ -252,7 +253,7 @@ function createControl(defaults) {
 
   // What a slide asks to open: its own data-claper-activate, its claperPoll id, or the
   // data-claper-activate of its parent (horizontal) section. "5" is a poll, "quiz:9" a quiz,
-  // "form:3" a form.
+  // "form:3" a form, "embed:1" web content, "word_cloud:1" a word cloud.
   const pollFor = (slide) => {
     if (slide.dataset.claperActivate) return slide.dataset.claperActivate;
     if (slide.dataset.claperEvent && (slide.dataset.claperKind || 'poll') === 'poll' && slide.dataset.claperPoll !== 'active') return slide.dataset.claperPoll;
@@ -262,7 +263,7 @@ function createControl(defaults) {
 
   startReactions(defaults, token, notify);
 
-  const NAMES = { poll: 'vraag', quiz: 'quiz', form: 'formulier' };
+  const NAMES = { poll: 'vraag', quiz: 'quiz', form: 'formulier', embed: 'webinhoud', word_cloud: 'woordwolk' };
   let lastActivated = null;
   let desired = null;
   let running = false;

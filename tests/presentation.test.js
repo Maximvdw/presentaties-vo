@@ -1,6 +1,32 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { initPresentation } from '../js/presentation.js';
+import { initDownloadDialog, initPresentation } from '../js/presentation.js';
+
+test('download dialog only opens for download links outside PDF export', (t) => {
+  const originalDocument = globalThis.document;
+  const originalWindow = globalThis.window;
+  t.after(() => {
+    globalThis.document = originalDocument;
+    globalThis.window = originalWindow;
+  });
+
+  let opened = 0;
+  globalThis.document = {
+    querySelector: () => ({ showModal: () => opened++ }),
+  };
+  for (const [search, expected] of [
+    ['', 0],
+    ['?download', 1],
+    ['?download=1&presenter', 1],
+    ['?download&export=1', 0],
+    ['?download&print-pdf', 0],
+  ]) {
+    opened = 0;
+    globalThis.window = { location: { search } };
+    initDownloadDialog();
+    assert.equal(opened, expected, search);
+  }
+});
 
 test('logo follows the current slide after initialization and navigation', async (t) => {
   const originalDocument = globalThis.document;

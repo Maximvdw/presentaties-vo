@@ -1,6 +1,8 @@
 node_modules/
 _site/
 output/*
+!output/*.pdf
+output/.*
 !output/.gitkeep
 .DS_Store
 *.log

@@ -20,7 +20,7 @@ Twee manieren, dezelfde backend:
    - `claper_status`: controleert public API en control API.
    - `claper_sync` (`file`): synct een polls-JSON naar Claper.
    - `claper_results` (`event`): live resultaten.
-   - `claper_open` / `claper_close` (`event`, `kind`, `id`): poll, quiz of form activeren/deactiveren. `kind` is `poll`, `quiz` of `form`.
+   - `claper_open` / `claper_close` (`event`, `kind`, `id`): interacties activeren/deactiveren. `kind` is `poll`, `quiz`, `form`, `embed` (webinhoud) of `word_cloud` (woordwolk).
    - `claper_start` (`event`): start het event.
    - `claper_reactions` (`event`): reacties tellen.
 2. **CLI**: `npm run claper:sync -- 2026/<presentatie>/claper-polls.json`
@@ -38,6 +38,8 @@ Twee manieren, dezelfde backend:
 
 ## Gotchas
 
+- Webinhoud open je vanuit slides met `data-claper-activate="embed:<id>"`. Bij `2026/vc-event` staat het bestaande embed-ID in `slidesEmbed.id` in `claper-polls.json`; de sync maakt deze webinhoud niet aan.
+- De controlservice ondersteunt alle vijf interactietypes sinds `claper_control_v7` (2026-12-02). De huidige Claper 3.1.0-installatie heeft geen woordwolkenmodule: `word_cloud` geeft HTTP 501 totdat Claper wordt bijgewerkt.
 - **502 Bad Gateway bij aanmaken van een quiz**: vrijwel altijd te lange optietekst. De server heeft waarschijnlijk een kolomlimiet (~255 tekens, nog niet bevestigd). Houd opties kort en zet de volledige definitie op een slide. Dit gebeurde bij de quiz "Welk modelbegrip past bij de waterkwaliteitscasus?".
 - **Quiz-titel is de sleutel** voor `2026/vc-event/vc-event.11tydata.js`. Hernoem de titel niet zonder de 11ty-data aan te passen.
 - Controleer met `claper_results` wat er actief is voordat je opent of sluit.

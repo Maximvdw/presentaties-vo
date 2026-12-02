@@ -5,6 +5,7 @@ import hljs from 'highlight.js';
 import markdownItAnchor from 'markdown-it-anchor';
 import markdownItAttrs from 'markdown-it-attrs';
 import QRCode from 'qrcode';
+import fs from 'fs';
 
 import { hljsDefineTurtle } from './scripts/vendor/turtle.js';
 
@@ -213,6 +214,13 @@ export default async function (eleventyConfig) {
     return value.split(delimiter);
   });
 
+  eleventyConfig.addFilter("pdfFilename", (url) =>
+    `${url.replace(/^\/|\/$/g, '').replace(/\//g, '-')}.pdf`
+  );
+  eleventyConfig.addFilter("pdfExists", (filename) =>
+    fs.existsSync(`output/${filename}`)
+  );
+
   // Copy reveal.js directory to output
   eleventyConfig.addPassthroughCopy({
     "node_modules/reveal.js/dist": "reveal.js/dist",
@@ -231,13 +239,14 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("js");
   eleventyConfig.addPassthroughCopy("js/vendor");
-  eleventyConfig.addPassthroughCopy("**/*.json");
-  eleventyConfig.addPassthroughCopy("**/*.js");
-  eleventyConfig.addPassthroughCopy("**/*.png");
-  eleventyConfig.addPassthroughCopy("**/*.jpg");
-  eleventyConfig.addPassthroughCopy("**/*.webp");
-  eleventyConfig.addPassthroughCopy("**/*.avif");
-  eleventyConfig.addPassthroughCopy("**/*.svg");
+  eleventyConfig.addPassthroughCopy({ "output/[!.]*.pdf": "output" });
+  const excludedDirs = new Set(["node_modules", "output", "scripts", "tests", "css", "fonts", "images", "js"]);
+  for (const entry of fs.readdirSync(".", { withFileTypes: true })) {
+    if (!entry.isDirectory() || /^[._]/.test(entry.name) || excludedDirs.has(entry.name)) continue;
+    for (const extension of ["json", "js", "png", "jpg", "webp", "avif", "svg"]) {
+      eleventyConfig.addPassthroughCopy(`${entry.name}/**/*.${extension}`);
+    }
+  }
 
   // Watch for changes in SCSS and compiled CSS to trigger reloads
   eleventyConfig.addWatchTarget("css/**/*.scss");
@@ -246,6 +255,9 @@ export default async function (eleventyConfig) {
   // Ignore README files
   eleventyConfig.ignores.add("**/README.md");
   eleventyConfig.ignores.add("fonts/.gitkeep");
+  eleventyConfig.ignores.add(".agents/**");
+  eleventyConfig.ignores.add(".claude/**");
+  eleventyConfig.ignores.add(".github/**");
 
   // Disable index.html redirect for folder structure
   const disableLiveReload = process.env.ELEVENTY_DISABLE_LIVERELOAD === 'true';
