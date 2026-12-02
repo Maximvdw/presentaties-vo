@@ -92,7 +92,47 @@ organization: Departement Omgeving
     .reveal #takeaways .claper-join-url {
         font-size: 0.65em;
     }
+    .reveal #over-mij .about-me {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 3rem;
+    }
+    .reveal #over-mij .about-me img {
+        width: 360px;
+        height: 360px;
+        object-fit: cover;
+        object-position: center 30%;
+        border-radius: 50%;
+        margin: 170px 0 0;
+    }
+    .reveal #over-mij .about-me img.organization-logo {
+        width: 300px;
+        height: auto;
+        object-fit: contain;
+        border-radius: 0;
+        margin: 1.2rem 0 0;
+    }
+    .reveal #over-mij .about-me p {
+        font-size: 1.15em;
+    }
+    .reveal #over-mij .about-me h3 {
+        padding-left: 0;
+        text-align: left;
+    }
 </style>
+
+<section id="over-mij">
+    <h2>Over mij</h2>
+    <div class="about-me">
+        <img src="./images/maxim.webp" alt="Maxim Van de Wynckel">
+        <div>
+            <h3>Maxim Van de Wynckel</h3>
+            <p><a href="mailto:maxim.vandewynckel@vlaanderen.be">maxim.vandewynckel@vlaanderen.be</a></p>
+            <img class="organization-logo" src="../../images/logo-omgeving.png" alt="Departement Omgeving - Vlaanderen is kwaliteitsvolle omgeving">
+        </div>
+    </div>
+</section>
 
 <section id="inhoudstafel">
     {% markdown %}
