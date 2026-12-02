@@ -147,11 +147,67 @@
           "correct": [
             0
           ]
+        },
+        {
+          "title": "De verkeersteller is een sosa:Sensor en de telling een sosa:Observation. Klopt: telling sosa:madeBySensor verkeersteller?",
+          "options": [
+            "Ja",
+            "Nee"
+          ],
+          "correct": [
+            0
+          ]
+        },
+        {
+          "title": "De verkeersteller is een sosa:Sensor; het aantal passerende auto's is een sosa:ObservableProperty. Klopt: verkeersteller sosa:observedProperty aantal?",
+          "options": [
+            "Ja",
+            "Nee"
+          ],
+          "correct": [
+            1
+          ]
+        },
+        {
+          "title": "De telling is ook een prov:Activity en de gebruikte verkeersteller een prov:Entity. Klopt: telling prov:used verkeersteller?",
+          "options": [
+            "Ja",
+            "Nee"
+          ],
+          "correct": [
+            0
+          ]
+        },
+        {
+          "title": "De telling is een prov:Activity en de gebruikte verkeersteller een prov:Entity. Drukt 'verkeersteller prov:used telling' hetzelfde gebruik uit?",
+          "options": [
+            "Ja",
+            "Nee"
+          ],
+          "correct": [
+            1
+          ]
         }
       ]
     }
   ],
   "forms": [
+    {
+      "id": 5,
+      "title": "Kennismaking: functie en Linked Data",
+      "fields": [
+        {
+          "name": "Wat is je voornaamste functie?",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "Hoe vertrouwd ben je met Linked Data?",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
     {
       "id": 3,
       "title": "Welke uitdagingen ervaar jij bij gegevensuitwisseling?",
